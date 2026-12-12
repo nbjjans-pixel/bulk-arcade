@@ -97,7 +97,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 /* game page heads */
 .ghead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:24px}
 .roster{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.roster a{text-decoration:none;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border:2px solid var(--line);font-weight:700}
+.roster a{text-decoration:none;padding:6px 14px 6px 8px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);font-weight:700}
+.roster .food{width:34px;height:28px;flex:none;--sw:1.4}
 .art{max-width:1060px;margin:0 auto}
 .art svg{display:block;width:100%;height:auto}
 .bob{animation:bob 2.6s ease-in-out infinite}
@@ -171,6 +172,9 @@ body[data-v=street-fighter] .card[data-who="Chun-Li"] .pic{background:radial-gra
 body[data-v=street-fighter] .card[data-who="Guile"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#7fbf6a,#3a7d44)}
 body[data-v=street-fighter] .card[data-who="Zangief"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#ff7a59,#b8261d)}
 body[data-v=street-fighter] .card[data-who="E. Honda"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#a88ae6,#6a3fc0)}
+body[data-v=street-fighter] .card[data-who="Akuma"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#d8342a,#5a0e0e)}
+body[data-v=street-fighter] .card[data-who="Dhalsim"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#ffd23f,#e08a00)}
+body[data-v=street-fighter] .card[data-who="M. Bison"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#c56ee0,#5b1a8e)}
 body[data-v=street-fighter] .champ{position:absolute;left:14px;top:14px;font:400 36px/1 "Bebas Neue",sans-serif;background:#111;color:#fff;padding:6px 12px 4px;transform:skewX(-8deg)}
 body[data-v=street-fighter] .card h3{font-size:36px;line-height:.95}
 body[data-v=street-fighter] .stats{background:#111;color:#fff;--cmut:#ccc}
@@ -180,6 +184,75 @@ body[data-v=street-fighter] .card[data-who=Cammy] .tip{background:#e3eeff;border
 body[data-v=street-fighter] .add{background:#ff6a00;color:#111;font:400 26px "Bebas Neue",sans-serif;border:3px solid #111;box-shadow:4px 4px 0 #111}
 body[data-v=street-fighter] .card[data-who=Cammy] .add{background:#1f6feb;color:#fff}
 body[data-v=street-fighter] .add:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+/* training */
+body[data-v=training]{--bg:#0e1116;--ink:#eef2f5;--mut:#a9b4bf;--card:#161b22;--cink:#eef2f5;--cmut:#a9b4bf;--acc:#7ed957;--line:#2b333d;--fo:#0e1116;--sw:3;--df:Rubik;--bf:Rubik;--off:#2b333d;--demon:#ff4a3d}
+body[data-v=training] .alt{background:#0b0e13}
+body[data-v=training] .art{border:2px solid var(--line)}
+body[data-v=training] .roster a{background:var(--card)}
+.roster .pose{width:40px;height:27px;flex:none}
+.pose{display:block}
+.pose .fg{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pose .hd{fill:currentColor}
+.pose .pr{fill:none;stroke:var(--mut);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.pose .gr{stroke:var(--line);stroke-width:2}
+.pose .ac{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.fl{color:var(--mut);font-size:15px}
+.note{margin-top:22px}
+.panel h3{font-size:20px;margin:0 0 10px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:20px}
+.week span{text-align:center;padding:8px 0;border:2px solid var(--line);color:var(--mut);font-size:14px}
+.week span.on{background:var(--acc);border-color:var(--acc);color:#0e1116;font-weight:800}
+.slist{list-style:none;margin:0;padding:0}
+.slist li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed var(--line)}
+.slist .pose{width:64px;height:43px}
+.slist b{display:block}
+.slist .g{font:800 18px Rubik,sans-serif;color:var(--acc);white-space:nowrap}
+.ladders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.ladder{background:var(--card);border:2px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative}
+.path::before{content:"";position:absolute;left:10%;right:10%;top:50%;height:4px;background:var(--line)}
+.node{position:relative;background:var(--bg);border:2px solid var(--line);color:var(--mut);padding:6px 4px 4px;cursor:pointer;display:grid;justify-items:center;gap:2px;font:800 14px Rubik,sans-serif;min-height:44px}
+.node .pose{width:100%;height:34px}
+.node:hover{border-color:var(--mut)}
+.node.done{border-color:var(--acc);color:var(--acc)}
+.node.cur{background:var(--acc);border-color:var(--acc);color:#0e1116;box-shadow:0 0 0 4px #7ed95733}
+.node.demon{border-color:var(--demon);color:var(--demon)}
+.node.demon.cur{background:var(--demon);color:#fff;box-shadow:0 0 0 4px #ff4a3d33}
+.node[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.detail{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start;border-top:2px dashed var(--line);padding-top:16px}
+.detail>.pose{width:150px;height:100px;background:var(--bg);border:2px solid var(--line);color:var(--ink)}
+.tier{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.tier.d{color:var(--demon)}
+.detail h4{font:800 22px/1.15 Rubik,sans-serif;margin:2px 0 8px}
+.goal{display:inline-block;background:#7ed9571f;color:var(--acc);border:2px solid var(--acc);padding:2px 10px;font-weight:800;margin-bottom:8px}
+.detail ul{margin:8px 0 12px;padding-left:20px}
+.gear{font-size:14px;color:var(--mut);margin-bottom:12px}
+.btn.pri{background:var(--acc);color:#0e1116;border-color:var(--acc);font-weight:800}
+.emb{display:block;flex:none}
+.roster .emb{width:30px;height:30px}
+.coach{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border:2px solid var(--line);padding:10px 12px}
+.coach .emb{width:56px;height:56px}
+.cq{font-style:italic;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.ccard{--rc:#a9b4bf;background:var(--card);border:2px solid var(--rc);padding:14px;display:flex;flex-direction:column;gap:6px}
+.ccard.r0{--rc:#e8cf95}.ccard.r2{--rc:#4f9bff}.ccard.r3{--rc:#b07cff}.ccard.r4{--rc:#ff4a3d;box-shadow:0 0 18px #ff4a3d55}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ccard .emb{width:72px;height:72px}
+.rar{font:800 12px Rubik,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--rc);border:2px solid var(--rc);padding:2px 8px}
+.ccard h4{margin:6px 0 0;font:800 20px/1.15 Rubik,sans-serif}
+.ttl{font-size:13px;color:var(--mut)}
+.crec{margin-top:auto;display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:var(--acc);text-decoration:none;padding-top:8px;border-top:2px dashed var(--line);min-height:44px}
+.crec:hover{text-decoration:underline}
+.crec .food{width:44px;height:36px;flex:none}
+.ccard.locked{border-style:dashed;border-color:#3a4450}
+.ccard.locked h4{color:#5a6573}
+.ccard.locked .rar{color:#5a6573;border-color:#3a4450}
+.ccard.fresh{animation:fresh 1.2s ease-out 2}
+@keyframes fresh{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 28px var(--rc)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.ccard.fresh{animation:none}}
+.tmode{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:center;padding:18px 22px;background:#0e1116;border:2px solid #7ed957;color:#eef2f5;text-decoration:none;font-size:17px;box-shadow:6px 6px 0 #000;transition:transform .15s}
+.tmode:hover{transform:translateY(-3px)}
+.tmode b{color:#7ed957;margin-right:8px}
 .food .o>*{stroke:var(--fo);stroke-width:var(--sw);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:44px;padding-top:24px;border-top:2px solid var(--line)}
 .next a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
@@ -189,6 +262,8 @@ footer .wrap{display:grid;gap:8px}
 #toast.on{transform:translate(-50%,0)}
 #toast a{color:#7ed957;font-weight:700;white-space:nowrap}
 @media(max-width:980px){body[data-v=street-fighter] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pups,.tips{grid-template-columns:repeat(2,minmax(0,1fr))}.ghead{grid-template-columns:minmax(0,1fr)}.roster{justify-content:flex-start}}
+@media(max-width:980px){.ladders,.tips.t3{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.detail{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.grid,.tiles,body[data-v=street-fighter] .grid{grid-template-columns:minmax(0,1fr)}.buildgrid{grid-template-columns:minmax(0,1fr)}.gt{min-height:0}.roster{display:none}nav{gap:0 14px}}
 @media(max-width:480px){.pups,.tips{grid-template-columns:minmax(0,1fr)}.cb{padding:16px}body[data-v=isaac] .card{transform:none!important}}
 </style>
@@ -204,6 +279,7 @@ footer .wrap{display:grid;gap:8px}
       <a href="#isaac" data-nav="isaac">Isaac</a>
       <a href="#league" data-nav="league">League</a>
       <a href="#street-fighter" data-nav="street-fighter">Street Fighter</a>
+      <a href="#training" data-nav="training">Training</a>
       <a href="#build" data-nav="build">Today's build</a>
     </nav>
   </div>
@@ -218,10 +294,11 @@ footer .wrap{display:grid;gap:8px}
       <p class="lead">Lazy, calorie-dense meals, each one named after a character from The Binding of Isaac, League of Legends or Street Fighter. Pick a game to open its page.</p>
       <div class="kpis" id="kpis"></div>
       <div class="tiles">
-        <a class="gt gt-i" href="#isaac"><h2>The Binding of Isaac</h2><p>Item-room meals from Isaac's basement.</p><span id="t-isaac"></span><b>6 characters · 8 recipes →</b></a>
-        <a class="gt gt-l" href="#league"><h2>League of Legends</h2><p>An item shop of champion meals.</p><span id="t-league"></span><b>8 champions · 8 recipes →</b></a>
-        <a class="gt gt-s" href="#street-fighter"><h2>Street Fighter</h2><p>Fast, high-damage fighter fuel.</p><span id="t-sf"></span><b>7 fighters · 9 recipes →</b></a>
+        <a class="gt gt-i" href="#isaac"><h2>The Binding of Isaac</h2><p>Item-room meals from Isaac's basement.</p><span id="t-isaac"></span><b data-count="isaac"></b></a>
+        <a class="gt gt-l" href="#league"><h2>League of Legends</h2><p>An item shop of champion meals.</p><span id="t-league"></span><b data-count="league"></b></a>
+        <a class="gt gt-s" href="#street-fighter"><h2>Street Fighter</h2><p>Fast, high-damage fighter fuel.</p><span id="t-sf"></span><b data-count="street-fighter"></b></a>
       </div>
+      <a class="tmode" href="#training"><span><b>New: Training Mode</b>Bodyweight build paths from your first push-up to Demon tier.</span><span>Start training →</span></a>
     </div>
   </section>
 
@@ -273,7 +350,7 @@ footer .wrap{display:grid;gap:8px}
   <section class="band">
     <div class="wrap">
       <div class="ghead">
-        <div><h1>Isaac's Basement Kitchen</h1><p class="lead">Eight item-room meals from Isaac and the rest of the basement crew, for days when you have zero energy to cook.</p></div>
+        <div><h1>Isaac's Basement Kitchen</h1><p class="lead"><span data-n="isaac" data-cap></span> item-room meals from Isaac and the rest of the basement crew, for days when you have zero energy to cook.</p></div>
         <div class="roster" id="ro-isaac"></div>
       </div>
       <div class="art" id="art-isaac"></div>
@@ -288,7 +365,7 @@ footer .wrap{display:grid;gap:8px}
   <section class="band">
     <div class="wrap">
       <div class="ghead">
-        <div><h1>The Champion's Item Shop</h1><p class="lead">Eight champion builds where the gold cost is calories. Buy them all and you'll scale into late game.</p></div>
+        <div><h1>The Champion's Item Shop</h1><p class="lead"><span data-n="league" data-cap></span> champion builds where the gold cost is calories. Buy them all and you'll scale into late game.</p></div>
         <div class="roster" id="ro-league"></div>
       </div>
       <div class="art" id="art-league"></div>
@@ -303,12 +380,70 @@ footer .wrap{display:grid;gap:8px}
   <section class="band">
     <div class="wrap">
       <div class="ghead">
-        <div><h1>World Warrior Kitchen</h1><p class="lead">Nine quick-hitting meals from seven fighters. Every round is over in 20 minutes or less.</p></div>
+        <div><h1>World Warrior Kitchen</h1><p class="lead"><span data-n="street-fighter" data-cap></span> quick-hitting meals from <span data-c="street-fighter"></span> fighters. Every round is over in 20 minutes or less.</p></div>
         <div class="roster" id="ro-street-fighter"></div>
       </div>
       <div class="art" id="art-sf"></div>
       <div class="grid" id="g-street-fighter"></div>
       <div class="next"><a href="#league">← League of Legends</a><a href="#home">Back to all games →</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- TRAINING -->
+<div class="view" data-v="training" hidden>
+  <section class="band">
+    <div class="wrap">
+      <div class="ghead">
+        <div><h1>Training Mode</h1><p class="lead">Four bodyweight build paths, from your first push-up to Demon tier. No gym needed: a floor, a table, a door and a chair get you a long way.</p></div>
+        <div class="roster" id="ro-training"></div>
+      </div>
+      <div class="art" id="art-training"></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>Your session</h2>
+      <p class="lead">Three sessions a week with a rest day in between. Do 3 sets of your current level on every path, resting 60 to 90 seconds between sets. With a 5-minute warm-up it takes about 35 minutes.</p>
+      <div class="buildgrid">
+        <div class="panel"><ul class="slist" id="slist"></ul></div>
+        <div class="panel">
+          <h3>Week plan</h3>
+          <div class="week"><span class="on">Mon</span><span>Tue</span><span class="on">Wed</span><span>Thu</span><span class="on">Fri</span><span>Sat</span><span>Sun</span></div>
+          <h3>Level-up rule</h3>
+          <p class="fl">Hit the goal with clean form on every rep, two sessions in a row. Then move one step up that path. If your form breaks, the set is over.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Build paths</h2>
+      <p class="lead">Set the level you can do right now on each path. Click any step to see how it works.</p>
+      <div class="ladders" id="ladders"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="t-cards">
+    <div class="wrap">
+      <h2>Character cards</h2>
+      <p class="lead">Every coach starts in your collection. Each level-up unlocks a new character, and every card links to that character's recipe. <b id="cgot"></b> unlocked.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Not seeing progress? Check these three</h2>
+      <div class="tips t3">
+        <div><h3>Make it harder, not longer</h3><p>Fifty easy push-ups build stamina, not size. When the goal feels easy, move up a step so every set stays hard in the last few reps.</p></div>
+        <div><h3>Same form, every rep</h3><p>Film one set from the side each week and compare it with the cues. A rep with different form doesn't count.</p></div>
+        <div><h3>Muscle is built from food</h3><p>Training is the signal, food is the material. If your weight hasn't moved in two weeks, add about 300 kcal a day: a shake or a couple of <a href="#powerups">power-ups</a>.</p></div>
+      </div>
+      <p class="fl note">Stop a set if something hurts sharply (a burn in the muscle is fine). Got an injury? Check with a doctor or physio first.</p>
+      <div class="next"><a href="#home">← Home</a><a href="#build">Plan your food: Today's build →</a></div>
     </div>
   </section>
 </div>
@@ -354,6 +489,17 @@ burger:`<g class="o"><path d="M18 80 H102 Q102 92 90 92 H30 Q18 92 18 80Z" fill=
 stroganoff:DOME('#f0dca0')+`<path d="M26 50 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0 t10 0" fill="none" stroke="#d9bf6a" stroke-width="3"/><g class="o"><path d="M34 44 Q46 30 64 32 Q84 32 88 46 Q74 54 60 52 Q42 54 34 44Z" fill="#b07a4a"/><rect x="44" y="36" width="12" height="8" rx="3" fill="#6b3d22"/><rect x="66" y="38" width="12" height="8" rx="3" fill="#6b3d22"/><path d="M56 34 Q62 26 68 34Z" fill="#c9b39a"/></g>`+dots([[50,48],[74,46],[60,40]],'#4a9e3a',2.2)+BOWL('#e8e0d0'),
 chanko:`<g class="o"><rect x="0" y="50" width="18" height="10" rx="4" fill="#3a3a3a"/><rect x="102" y="50" width="18" height="10" rx="4" fill="#3a3a3a"/><ellipse cx="60" cy="50" rx="48" ry="14" fill="#e9c98b"/></g><path d="M22 48 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="#fff6dc" stroke-width="4"/><g class="o"><rect x="28" y="38" width="12" height="10" rx="2" fill="#fbf6ee"/><rect x="78" y="40" width="12" height="10" rx="2" fill="#fbf6ee"/><path d="M44 46 Q50 34 62 38 Q66 46 56 48Z" fill="#9bcf5a"/><ellipse cx="66" cy="44" rx="9" ry="6" fill="#fffdf7"/></g><circle cx="66" cy="44" r="3.5" fill="#f7b500"/><rect x="84" y="50" width="10" height="6" rx="2" fill="#f2dcc4"/><g class="o"><path d="M12 50 H108 V78 Q108 94 92 94 H28 Q12 94 12 78Z" fill="#3a3a3a"/></g><path d="M22 60 Q24 82 40 88" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>`
 };
+Object.assign(FOOD,{
+steak:`<g class="o"><path d="M10 72 H110 V80 Q110 90 98 90 H22 Q10 90 10 80Z" fill="#e8c48a"/>${[[18,-8],[44,6],[70,-6],[94,8]].map(([x,r])=>`<rect x="${x-14}" y="60" width="28" height="13" rx="5" fill="#8a3b2a" transform="rotate(${r} ${x} 66)"/>`).join('')}<path d="M12 52 H108 L102 61 L94 55 L86 63 L76 55 L66 63 L56 55 L46 63 L36 55 L26 63 L18 55Z" fill="#f2c230"/><path d="M8 54 Q8 30 30 30 H90 Q112 30 112 54Z" fill="#e8c48a"/></g><path d="M12 69 h10 M39 68 h10 M64 69 h10 M88 68 h10" stroke="#d9707a" stroke-width="3" stroke-linecap="round"/><path d="M14 74 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t10 0" fill="none" stroke="#e0a84a" stroke-width="3" stroke-linecap="round"/><path d="M30 36 l10 12 M54 34 l10 12 M78 36 l10 12" stroke="#c99a5a" stroke-width="3" stroke-linecap="round"/>`+dots([[22,40],[46,36],[70,38],[96,42],[36,46],[84,46]],'#fff8e8',2.2),
+tunapasta:DOME('#f3e2b0')+`<g class="o">${[[30,50,-20],[46,43,15],[62,39,-30],[78,43,20],[90,50,-10],[40,52,35],[58,48,-5],[76,51,25]].map(([x,y,r])=>`<rect x="${x-7}" y="${y-3.5}" width="14" height="7" rx="2" fill="#f2c97a" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>`+dots([[36,44],[54,40],[70,46],[86,46],[50,50]],'#f7d046',3)+[[42,40],[66,35],[84,50]].map(([x,y])=>`<path d="M${x-5} ${y} q3 -5 7 -2 q4 -2 5 3 q-6 4 -12 -1Z" fill="#d9a88a"/>`).join('')+BOWL('#2f8f6f')+`<g class="o"><circle cx="100" cy="22" r="11" fill="#f2c230"/></g><circle cx="100" cy="22" r="6" fill="none" stroke="#c9971c" stroke-width="2.5"/>`,
+quesadilla:`<g class="o"><ellipse cx="60" cy="72" rx="56" ry="22" fill="#f4f1ea"/><path d="M20 74 L56 46 L60 86Z" fill="#e8b45a"/><path d="M60 44 L100 56 L66 84Z" fill="#edbd66"/><ellipse cx="96" cy="81" rx="13" ry="8" fill="#fffdf7"/></g><path d="M55 51 L58 81 M63 49 L67 79" stroke="#f2c230" stroke-width="4" stroke-linecap="round"/><path d="M34 70 L48 60 M40 78 L54 66 M70 54 L84 58 M70 64 L86 60" stroke="#b5763a" stroke-width="3" stroke-linecap="round"/><ellipse cx="96" cy="80" rx="8" ry="4" fill="#d33a2c"/><g transform="rotate(-14 20 26)"><g class="o"><rect x="8" y="14" width="24" height="24" rx="5" fill="#fffdf7"/></g>${dots([[14,20],[20,26],[26,32]],'#2a1a12',2.4)}</g>`,
+fishchips:`<g class="o"><ellipse cx="60" cy="70" rx="56" ry="24" fill="#f4f1ea"/>${[[64,40,-6],[72,36,8],[82,36,18],[92,40,28]].map(([x,y,r])=>`<rect x="${x}" y="${y}" width="8" height="30" rx="2" fill="#f6c445" transform="rotate(${r} ${x+4} ${y+15})"/>`).join('')}<path d="M10 64 Q14 46 38 46 Q58 44 64 56 Q62 72 38 74 Q14 76 10 64Z" fill="#d99a3e"/><path d="M30 58 Q38 40 62 42 Q86 42 92 56 Q88 72 64 72 Q36 74 30 58Z" fill="#e8b452"/><path d="M96 78 Q94 64 108 66 Q112 78 100 84Z" fill="#f7d046"/></g>`+dots([[40,54],[52,50],[66,48],[78,52],[60,62],[46,64],[74,64],[20,62]],'#c98a2e',2.2)+dots([[20,80],[28,84],[36,82],[24,88],[32,90],[42,88],[46,82]],'#6fbf3c',4)+`<path d="M78 82 Q84 74 92 82 Q86 88 78 82Z" fill="#fffdf7"/>`,
+pitta:[[38,-10],[80,10]].map(([x,r])=>`<g transform="rotate(${r} ${x} 60)"><g class="o"><path d="M${x-18} 38 Q${x-10} 22 ${x} 30 Q${x+10} 22 ${x+18} 38Z" fill="#7cc04a"/><rect x="${x-12}" y="29" width="11" height="10" rx="3" fill="#9a5a2e"/><rect x="${x+2}" y="27" width="11" height="10" rx="3" fill="#8a4a22"/></g>${dots([[x-5,33],[x+12,34]],'#d33a2c',4)}<g class="o"><path d="M${x-22} 38 H${x+22} V80 Q${x+22} 94 ${x} 94 Q${x-22} 94 ${x-22} 80Z" fill="#f0d29a"/></g><path d="M${x-16} 40 q4 7 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#fffdf7" stroke-width="4" stroke-linecap="round"/><path d="M${x-14} 52 V84" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/></g>`).join(''),
+shakshuka:[[10,80],[22,90],[88,92],[102,82]].map(([x,y])=>`<path d="M${x} ${y+6} Q${x-6} ${y-6} ${x} ${y-16} Q${x+2} ${y-6} ${x+8} ${y-8} Q${x+10} ${y} ${x} ${y+6}Z" fill="#ff8a00"/>`).join('')+`<g class="o"><rect x="92" y="48" width="28" height="11" rx="5" fill="#2a2a2a"/><circle cx="54" cy="52" r="42" fill="#2f2f2f"/><circle cx="54" cy="52" r="35" fill="#c0392b"/>${[[38,40],[68,42],[50,68]].map(([x,y])=>`<path d="M${x-10} ${y} Q${x-10} ${y-10} ${x} ${y-10} Q${x+11} ${y-9} ${x+10} ${y+1} Q${x+8} ${y+10} ${x-1} ${y+9} Q${x-11} ${y+8} ${x-10} ${y}Z" fill="#fffdf7"/>`).join('')}</g>`+dots([[38,40],[68,42],[50,68]],'#f7b500',5.5)+dots([[28,56],[62,28],[78,60],[44,26],[82,34],[34,74]],'#e0553f',3)+`<g class="o">${[[56,52],[26,48],[72,56]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="7" rx="1" fill="#fbf6ee"/>`).join('')}</g>`+dots([[46,54],[58,36],[34,64],[68,66],[26,40]],'#4a9e3a',2.2),
+beefbowl:`<path d="M6 18 L28 34 M114 16 L92 32 M2 40 L16 44 M118 38 L104 43" stroke="#c1121f" stroke-width="4" stroke-linecap="round"/>`+DOME('#f7f3ea')+`<g class="o">${[[30,47,-25],[44,39,-10],[76,39,12],[90,47,28],[60,46,0]].map(([x,y,r])=>`<rect x="${x-10}" y="${y-4}" width="20" height="8" rx="4" fill="#7a3b1e" transform="rotate(${r} ${x} ${y})"/>`).join('')}<circle cx="60" cy="33" r="8" fill="#f7a000"/></g><circle cx="57" cy="30" r="2.2" fill="#fff" opacity=".7"/>`+[[36,52],[82,52]].map(([x,y])=>`<path d="M${x-6} ${y} q6 -6 12 0" fill="none" stroke="#fffdf7" stroke-width="3" stroke-linecap="round"/>`).join('')+dots([[50,42],[70,44],[40,50],[84,41]],'#d81e1e',1.8)+[[52,50],[72,51],[24,51]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#4a9e3a" stroke-width="2.5"/>`).join('')+BOWL('#7a1414'),
+curry:`<g class="o"><path d="M68 50 Q60 14 86 6 Q110 2 110 30 Q108 50 92 52Z" fill="#f0c27a"/></g>`+dots([[82,18],[96,14],[90,30],[100,38],[78,36]],'#b5651d',2.6)+`<path d="M30 38 Q22 26 32 16 Q32 26 38 26 Q42 18 38 8 Q52 20 46 36Z" fill="#ff8a00"/><path d="M34 37 Q30 30 35 24 Q37 30 40 30 Q44 32 40 37Z" fill="#ffd23f"/><g class="o"><ellipse cx="60" cy="52" rx="48" ry="13" fill="#e8962a"/></g>`+dots([[30,50],[44,46],[58,50],[72,46],[86,50],[50,56],[78,56],[64,44]],'#f3d9a0',4)+[[38,54],[68,54],[92,46]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="#2f7a2a"/>`).join('')+BOWL('#b5651d'),
+bagels:`<circle cx="60" cy="50" r="48" fill="#8e3fc0" opacity=".25"/><g class="o"><ellipse cx="60" cy="68" rx="56" ry="26" fill="#f4f1ea"/></g>`+[[36,54],[82,52],[40,78],[84,78]].map(([x,y])=>`<g class="o"><ellipse cx="${x}" cy="${y}" rx="22" ry="13" fill="#d99a4e"/></g><ellipse cx="${x}" cy="${y-1}" rx="17" ry="9" fill="#c0392b"/>${dots([[x-9,y-3],[x+8,y-4],[x+3,y+4],[x-7,y+4]],'#fff3c4',4.5)}${dots([[x-12,y+1],[x+12,y],[x+1,y-7]],'#8a1f1f',3.5)}<g class="o"><ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#f4f1ea"/></g>`).join('')
+});
 FOOD.chocshake=FOOD.shake.replace('#d9a066','#6b3d22');
 FOOD.caesar=FOOD.burrito.replace(/#f7f3ea/g,'#9bcf5a').replace(/#7a1f1f/g,'#f4efe2').replace(/#6b3d22/g,'#e8d9a8');
 const food=(id,cls='')=>`<svg class="food ${cls}" viewBox="0 0 120 100" aria-hidden="true">${FOOD[id]}</svg>`;
@@ -483,7 +629,52 @@ const R=[
  hook:"Sumo wrestlers eat chanko nabe to build size. This is E. Honda's one-pot, fifteen-minute version.",
  ing:['500 ml chicken stock (from a cube)','300 g straight-to-wok udon noodles','120 g cooked chicken pieces','100 g firm tofu, cubed','A big handful of sliced cabbage','1 egg','1 tbsp soy sauce','1 tbsp sesame oil'],
  steps:['Bring the stock and soy sauce to a simmer.','Add the cabbage, tofu and chicken and simmer for 5 minutes.','Add the udon and cook for 2 to 3 minutes.','Crack in the egg, cover for 2 minutes until just set, then drizzle with sesame oil.'],
- tip:'Eat it straight from the pot, like a real sumo stable.'}
+ tip:'Eat it straight from the pot, like a real sumo stable.'},
+{id:'steak',g:'isaac',who:'Samson',name:"Samson's Bloody Lust Steak Sandwich",kcal:900,pro:52,time:'12 min',eff:2,
+ hook:"Samson's Bloody Lust stacks with every hit. This sandwich stacks steak, fried onions and melted cheese.",
+ ing:['1 ciabatta roll or sub roll','150 g minute steak or frying steak','1 onion, sliced','1 tbsp oil','40 g grated cheddar (or 2 cheese slices)','1 tbsp mayonnaise','Salt and pepper'],
+ steps:['Fry the onion in half the oil on medium for 5 minutes until soft and golden, then push it aside.','Season the steak and fry it in the rest of the oil on high for 1 to 2 minutes per side. Rest it for 2 minutes, then slice it.','Split the roll and toast it cut-side down in the pan for 1 minute.','Spread the mayo, add the steak, onions and cheese, and microwave for 20 seconds to melt.'],
+ tip:'Using a thicker steak? Fry it 3 to 4 minutes per side and rest it before slicing.'},
+{id:'tunapasta',g:'isaac',who:'Keeper',name:"Keeper's Steam Sale Tuna Pasta",kcal:900,pro:51,time:'12 min',eff:1,
+ hook:'Keeper counts every coin. This bowl is built from the cheapest tins in the shop and still fills you up.',
+ ing:['100 g pasta (dry)','1 tin tuna (110 g drained)','80 g tinned sweetcorn, drained','2 tbsp mayonnaise','40 g grated cheddar','Black pepper'],
+ steps:['Boil the pasta in salted water for about 10 minutes.','Drain the tuna and sweetcorn.','Drain the pasta and, while it is still hot, stir in the tuna, sweetcorn, mayo and cheese so the cheese melts.','Season with plenty of black pepper.'],
+ tip:'It also works cold as a pasta salad and keeps for 2 days in the fridge.'},
+{id:'quesadilla',g:'isaac',who:'Eden',name:"Eden's Random Reroll Quesadilla",kcal:960,pro:62,time:'10 min',eff:1,
+ hook:'Eden starts every run with random items. Use whatever is in the fridge: the cheese holds any combination together.',
+ ing:['2 tortilla wraps','80 g grated cheese','100 g of whatever protein you have (cooked chicken, ham, leftover mince or beans)','Optional extras: sweetcorn, peppers, jalapeños','1 tsp oil','2 tbsp sour cream or salsa to dip'],
+ steps:['Heat the oil in a pan on medium and lay in one tortilla.','Scatter over half the cheese, then the filling, then the rest of the cheese. Put the second tortilla on top.','Cook for 2 to 3 minutes until golden, flip it with the help of a plate, and cook 2 minutes more.','Cut into wedges and dip.'],
+ tip:"Leftover beef from Sylas's burrito or Azazel's nachos makes a great filling."},
+{id:'fishchips',g:'league',who:'Tahm Kench',name:"Tahm Kench's Devour Fish & Chips",kcal:960,pro:34,time:'20 min',note:'mostly oven',eff:1,
+ hook:'The River King swallows things whole. Fish, chips and peas, straight from the freezer to his plate.',
+ ing:['2 frozen battered fish fillets','200 g frozen oven chips','80 g frozen peas','2 tbsp tartare sauce','A lemon wedge (optional)'],
+ steps:['Heat the oven or air fryer following the packs (usually about 220°C).','Cook the fish and chips together for about 20 minutes, turning the chips halfway.','Microwave the peas with a splash of water for 2 minutes.','Plate everything up with the tartare sauce and lemon.'],
+ tip:'Mash the peas with a knob of butter for proper mushy peas and about +70 kcal.'},
+{id:'pitta',g:'league',who:'Darius',name:"Darius's Noxian Guillotine Shawarma Pittas",kcal:880,pro:45,time:'12 min',eff:1,
+ hook:"Darius ends fights with one swing. Two loaded pittas end your hunger just as fast.",
+ ing:['2 pitta breads','150 g chicken shawarma or kebab strips','1 tbsp oil','3 tbsp garlic sauce','A handful of lettuce','1 tomato, sliced','Chilli sauce (optional)'],
+ steps:['Fry the meat in the oil on high for 6 to 8 minutes until cooked through with crispy edges.','Toast the pittas for 1 to 2 minutes and split them open.','Fill them with lettuce, tomato and the meat.','Finish with plenty of garlic sauce and a little chilli sauce.'],
+ tip:'Shawarma strips are usually sold pre-seasoned next to the chicken in the supermarket.'},
+{id:'shakshuka',g:'league',who:'Ornn',name:"Ornn's Masterwork Forge Shakshuka",kcal:890,pro:38,time:'15 min',eff:2,
+ hook:'Ornn turns everything he touches into a masterwork. Here he upgrades a tin of tomatoes into a proper meal.',
+ ing:['1 tbsp olive oil','1 tin (400 g) chopped tomatoes','1 tsp paprika','1 tsp ground cumin (optional)','3 eggs','50 g feta','2 thick slices bread','15 g butter'],
+ steps:['Heat the oil in a frying pan. Add the tomatoes, spices and a pinch of salt and simmer for 5 minutes until thick.','Make three hollows in the sauce and crack an egg into each.','Cover and cook on low for 5 to 6 minutes until the whites are set.','Crumble over the feta and eat it from the pan with buttered toast.'],
+ tip:'Add sliced chorizo with the tomatoes for about +150 kcal and a smoky kick.'},
+{id:'beefbowl',g:'street-fighter',who:'Akuma',name:"Akuma's Raging Demon Beef Bowl",kcal:960,pro:55,time:'15 min',eff:2,
+ hook:'One flash of red and the fight is over. This bowl is the same: hot, sticky and gone in a few bites.',
+ ing:['250 g pouch of cooked rice','150 g beef strips','1 small onion, sliced','1 tbsp oil','2 tbsp soy sauce','1 tbsp honey','1 tsp chilli flakes or sriracha','1 egg'],
+ steps:['Fry the onion in the oil on high for 3 minutes.','Add the beef and fry for 2 to 3 minutes until browned.','Add the soy sauce, honey and chilli and toss for 1 minute until sticky. Tip it out and fry the egg in the same pan.','Heat the rice, pile on the beef and top with the egg.'],
+ tip:'Going full demon mode? Add a second egg and a drizzle of chilli oil.'},
+{id:'curry',g:'street-fighter',who:'Dhalsim',name:"Dhalsim's Yoga Fire Chickpea Curry",kcal:980,pro:30,time:'15 min',eff:1,
+ hook:'Dhalsim reaches across the whole screen. This curry stretches one tin of chickpeas into a big, fiery meal.',
+ ing:['1 tsp oil','2 tbsp curry paste (tikka or korma)','1 tin (400 g) chickpeas, drained','200 ml coconut milk','A big handful of spinach','1 naan bread'],
+ steps:['Fry the curry paste in the oil for 1 minute.','Add the chickpeas and coconut milk and simmer for 8 minutes.','Stir in the spinach until it wilts.','Warm the naan for 1 minute and use it to scoop up the curry.'],
+ tip:'Add a rice pouch on the side for about +400 kcal.'},
+{id:'bagels',g:'street-fighter',who:'M. Bison',name:"M. Bison's Psycho Power Pizza Bagels",kcal:950,pro:45,time:'10 min',eff:1,
+ hook:"Bison's Psycho Power is pure evil. These bagels are only a little evil: four pizza halves in ten minutes.",
+ ing:['2 bagels','4 tbsp pizza sauce or passata','80 g grated mozzarella','30 g pepperoni slices','1 tsp dried oregano'],
+ steps:['Halve the bagels and toast them lightly.','Spread on the sauce, then add the cheese, pepperoni and oregano.','Grill or air-fry at 200°C for 4 to 5 minutes until bubbling (or microwave for 1 minute for a softer version).','Let them cool for a minute before you bite in.'],
+ tip:'Make a whole tray and reheat them in the air fryer for 3 minutes.'}
 ];
 const PU=[
 {id:'p-oil',name:'Olive oil drizzle',what:'1 tbsp over rice, pasta or veg',kcal:120,pro:0},
@@ -501,6 +692,13 @@ const SAMPLE=['oats','toastie','chicken','p-nuts'];
 /* hub */
 const avg=Math.round(R.reduce((a,r)=>a+r.kcal,0)/R.length/10)*10;
 document.getElementById('kpis').innerHTML=`<span><b>${R.length}</b>recipes</span><span><b>~${avg}</b>kcal per meal on average</span><span><b>${new Set(R.map(r=>r.who)).size}</b>characters</span>`;
+const NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+const word=(n,cap)=>{const w=NUM[n]||String(n);return cap?w[0].toUpperCase()+w.slice(1):w};
+const NOUN={isaac:'characters',league:'champions','street-fighter':'fighters'};
+const gstat=g=>{const l=R.filter(r=>r.g===g);return{rc:l.length,cc:new Set(l.map(r=>r.who)).size}};
+document.querySelectorAll('[data-count]').forEach(el=>{const g=el.dataset.count,s=gstat(g);el.textContent=`${s.cc} ${NOUN[g]} · ${s.rc} recipes →`});
+document.querySelectorAll('[data-n]').forEach(el=>el.textContent=word(gstat(el.dataset.n).rc,el.hasAttribute('data-cap')));
+document.querySelectorAll('[data-c]').forEach(el=>el.textContent=word(gstat(el.dataset.c).cc));
 document.getElementById('t-isaac').innerHTML=food('mac');
 document.getElementById('t-league').innerHTML=food('oats');
 document.getElementById('t-sf').innerHTML=food('chicken');
@@ -526,7 +724,7 @@ const effort=(g,n)=>[1,2,3].map(i=>`<svg viewBox="0 0 20 18" aria-hidden="true" 
     <button type="button" class="add" data-add="${r.id}">Add to today's build</button>
   </div></article>`).join('');
   const who=[...new Set(list.map(r=>r.who))];
-  document.getElementById('ro-'+g).innerHTML=who.map(w=>{const r=list.find(x=>x.who===w);return `<a href="#r-${r.id}" data-jump="r-${r.id}">${w}</a>`}).join('');
+  document.getElementById('ro-'+g).innerHTML=who.map(w=>{const r=list.find(x=>x.who===w);return `<a href="#r-${r.id}" data-jump="r-${r.id}">${food(r.id)}${w}</a>`}).join('');
 });
 
 /* Isaac art: top-down item room */
@@ -577,13 +775,145 @@ sf.innerHTML=`<svg viewBox="0 0 1000 400" aria-hidden="true"><defs><pattern id="
 <text x="508" y="300" text-anchor="middle" transform="skewX(-10)" transform-origin="508 300" font-family="Bebas Neue,sans-serif" font-size="170" fill="#ffd23f" stroke="#111" stroke-width="10" paint-order="stroke">VS</text>
 </svg>`;
 
+/* training: stick-figure poses, side view, 120x80, ground at y=70 */
+const POSE={
+incline:{pr:'M70 51 H112 M74 51 V70 M108 51 V70',l:[[[22,69],[36,59],[50,49],[78,30]],[[78,30],[80,41],[82,51]]],h:[85,25]},
+pushup:{l:[[[20,68],[35,63.5],[50,59],[82,50]],[[82,50],[83,60],[82,69]]],h:[90,46]},
+diamond:{l:[[[20,68],[35,63.5],[50,59],[82,50]],[[82,50],[83,60],[82,69]]],h:[90,46],ac:'M82 62 L88 69 L82 76 L76 69Z'},
+archer:{l:[[[20,68],[35,64],[50,60],[80,52]],[[80,52],[79,61],[78,69]],[[80,52],[96,60],[114,68]]],h:[88,48],ac:'M100 52 l6 -6 m-6 6 l8 1'},
+onearm:{l:[[[16,68],[33,63.5],[50,59],[82,50]],[[82,50],[83,60],[82,69]],[[82,50],[72,44],[62,54]]],h:[90,46]},
+doorrow:{pr:'M104 4 V70 M104 40 H96',l:[[[88,69],[79,60],[68,51],[50,36]],[[50,36],[73,38],[96,40]]],h:[44,31]},
+tablerow:{pr:'M54 36 H114 M60 36 V70 M108 36 V70',l:[[[14,68],[28,64],[42,60],[70,52]],[[70,52],[73,44],[76,37]]],h:[78,50]},
+negative:{pr:'M28 16 H96',l:[[[56,66],[60,57],[58,47],[60,24]],[[60,24],[67,31],[64,16]]],h:[60,9],ac:'M88 26 V50 M82 44 L88 50 L94 44'},
+pullup:{pr:'M28 16 H96',l:[[[56,66],[60,57],[58,47],[60,24]],[[60,24],[67,31],[64,16]]],h:[60,9],ac:'M88 50 V26 M82 32 L88 26 L94 32'},
+lsitpull:{pr:'M28 16 H96',l:[[[90,47],[74,47],[58,47],[60,24]],[[60,24],[67,31],[64,16]]],h:[60,9]},
+squat:{l:[[[60,69],[72,55],[48,50],[60,28]],[[60,28],[74,32],[88,32]]],h:[64,21]},
+split:{l:[[[78,69],[78,53],[62,52],[62,28]],[[62,52],[48,66],[32,68]],[[62,28],[68,39],[63,48]]],h:[62,20]},
+bulgarian:{pr:'M14 50 H40 M18 50 V70 M36 50 V70 M14 50 V34',l:[[[80,69],[80,53],[64,52],[66,28]],[[64,52],[46,62],[30,50]],[[66,28],[72,39],[66,48]]],h:[67,20]},
+apistol:{pr:'M108 4 V70',l:[[[62,69],[76,58],[54,60],[68,36]],[[54,60],[72,60],[92,58]],[[68,36],[86,37],[104,38]]],h:[72,28]},
+pistol:{l:[[[62,69],[76,58],[54,60],[68,36]],[[54,60],[72,60],[92,58]],[[68,36],[82,40],[96,40]]],h:[72,28]},
+plank:{l:[[[18,68],[35,63],[52,58],[84,50]],[[84,50],[84,68],[98,68]]],h:[92,47]},
+hollow:{l:[[[22,54],[40,60],[60,66],[84,58]],[[84,58],[98,48],[112,42]]],h:[92,55]},
+tucklsit:{l:[[[70,62],[72,50],[56,62],[58,40]],[[58,40],[62,54],[62,69]]],h:[59,32]},
+lsit:{l:[[[92,62],[74,62],[56,62],[58,40]],[[58,40],[62,54],[62,69]]],h:[59,32]},
+dragon:{pr:'M14 61 H106 M22 61 V70 M98 61 V70',l:[[[40,14],[53,25],[66,36],[88,57]],[[88,57],[100,48],[104,60]]],h:[96,54]}
+};
+const pline=pts=>'M'+pts.map(p=>p.join(' ')).join(' L');
+const pose=(id,cls='',at='')=>{const p=POSE[id];return `<svg class="pose ${cls}" viewBox="0 0 120 80" ${at} aria-hidden="true"><path class="gr" d="M2 70 H118"/>${p.pr?`<path class="pr" d="${p.pr}"/>`:''}<g class="fg">${p.l.map(x=>`<path d="${pline(x)}"/>`).join('')}</g><circle class="hd" cx="${p.h[0]}" cy="${p.h[1]}" r="6"/>${p.ac?`<path class="ac" d="${p.ac}"/>`:''}</svg>`};
+const BAR='Needs a pull-up bar. A doorway bar costs about €20 to €30.';
+const TR=[
+{id:'push',name:'Push',fl:'Chest, shoulders and triceps.',steps:[
+ {n:'Incline push-up',p:'incline',g:'3 × 12',how:'Hands on a table, kitchen counter or the edge of your bed. Lower your chest to the edge and push back up.',cues:['Body in one straight line from head to heels','Hands just wider than your shoulders','Elbows at about 45°, not flared out to the sides']},
+ {n:'Push-up',p:'pushup',g:'3 × 12',how:'Hands on the floor under your shoulders. Lower until your chest almost touches the floor, then push up.',cues:["Squeeze your glutes and abs so your hips don't sag",'Chest (almost) touches the floor on every rep','Lock your arms out at the top']},
+ {n:'Diamond push-up',p:'diamond',g:'3 × 12',how:'Hands together under your chest, thumbs and index fingers making a diamond. This hits your triceps much harder.',cues:['Elbows stay close to your body','Lower your chest all the way to your hands','Same straight body line as a normal push-up']},
+ {n:'Archer push-up',p:'archer',g:'3 × 8 per side',how:'Hands very wide. Lower towards one hand while the other arm stays straight, then switch sides.',cues:['Most of your weight goes on the bent arm','Go slowly: 2 seconds down','One rep on each side counts as one']},
+ {n:'One-arm push-up',p:'onearm',g:'3 × 5 per side',how:'Feet wide, one hand behind your back, lower with full control and press back up.',cues:['Feet wider than your shoulders for balance','Hips stay square to the floor','Start with half reps and go a little deeper every week']}]},
+{id:'pull',name:'Pull',fl:'Back and biceps: the half most home workouts forget.',steps:[
+ {n:'Door towel row',p:'doorrow',g:'3 × 12',how:'Loop a towel around the handle of a sturdy, closed door. Lean back with straight arms and pull your chest to the door.',cues:['Use the side where the door opens away from you, and close it firmly','Body straight, heels on the floor','Squeeze your shoulder blades together at the top']},
+ {n:'Table row',p:'tablerow',g:'3 × 12',how:'Lie under a sturdy table, grab the edge and pull your chest up to it with your body straight.',cues:["Test the table first: it must not tip",'Heels on the floor, hips up, body stiff like a plank','Pull until your chest touches the edge']},
+ {n:'Negative pull-up',p:'negative',g:'3 × 6',how:'Jump or step up so your chin is over the bar, then lower yourself as slowly as you can.',cues:['Take 3 to 5 seconds to lower','Go all the way down to straight arms','Step back up for the next rep; no jump-and-drop'],gear:BAR},
+ {n:'Pull-up',p:'pullup',g:'3 × 8',how:'Hang with straight arms and pull until your chin is over the bar, then lower with control.',cues:['Start every rep from a dead hang','No swinging or kicking','Think about pulling your elbows down to your hips'],gear:BAR},
+ {n:'L-sit pull-up',p:'lsitpull',g:'3 × 5',how:'A pull-up with your legs held straight out in front of you the whole time.',cues:['Legs stay level with your hips','Point your toes','If your legs drop, finish the set as normal pull-ups'],gear:BAR}]},
+{id:'legs',name:'Legs',fl:'Your legs are your biggest muscles.',steps:[
+ {n:'Squat',p:'squat',g:'3 × 20',how:'Feet shoulder-width apart. Sit back and down until your thighs are at least level with the floor, then stand up.',cues:['Knees follow the direction of your toes','Heels stay on the floor','Chest up, back straight']},
+ {n:'Split squat',p:'split',g:'3 × 12 per leg',how:'One foot forward, one foot back. Lower your back knee towards the floor and push back up.',cues:['Front shin stays roughly vertical','Back knee lightly taps the floor','Upper body stays upright']},
+ {n:'Bulgarian split squat',p:'bulgarian',g:'3 × 12 per leg',how:'Like a split squat, but with your back foot on a chair or the edge of your bed.',cues:['Stand far enough forward that your front knee stays above your foot','Lower straight down, not forward','Wear a full backpack when it gets easy']},
+ {n:'Assisted pistol squat',p:'apistol',g:'3 × 8 per leg',how:'Squat on one leg with the other leg out in front, holding a door frame for balance.',cues:['Hands are for balance only, not for pulling yourself up','Go as deep as you can with control','The heel of your standing foot stays down']},
+ {n:'Pistol squat',p:'pistol',g:'3 × 5 per leg',how:'A full one-leg squat with no help.',cues:['Arms straight forward as a counterweight','Lower slowly: 3 seconds down','Sit down onto a low chair first if the bottom is too hard']}]},
+{id:'core',name:'Core',fl:'Abs, and everything that keeps your body straight on the other three paths.',steps:[
+ {n:'Plank',p:'plank',g:'3 × 60 s',how:'On your forearms and toes with your body straight. Hold.',cues:['Elbows under your shoulders','Squeeze glutes and abs so your hips stay level','Keep breathing normally']},
+ {n:'Hollow hold',p:'hollow',g:'3 × 30 s',how:'Lie on your back, press your lower back into the floor, lift your shoulders and straight legs, and hold.',cues:['Lower back stays glued to the floor','Arms by your ears is harder, by your sides is easier','Bend your knees if your back lifts']},
+ {n:'Tuck L-sit',p:'tucklsit',g:'3 × 20 s',how:'Hands on the floor next to your hips (or on two chairs). Push up, lift your bum and pull your knees in.',cues:['Arms straight, shoulders pushed down away from your ears','Knees pulled up to your chest','Two sturdy chairs give you more room']},
+ {n:'L-sit',p:'lsit',g:'3 × 15 s',how:'Same as the tuck L-sit, but with your legs straight out in front of you.',cues:['Legs straight, toes pointed','Shoulders down','Bend one leg if both straight is too hard']},
+ {n:'Dragon flag',p:'dragon',g:'3 × 5',how:'Lie on a bench, hold it behind your head and raise your whole straight body, then lower it slowly.',cues:['Only your upper back touches the bench','Stay dead straight: no bending at the hips','Train the lowering first, as slowly as you can'],gear:'Needs a sturdy bench that will not tip.'}]}
+];
+/* coaches and unlockable character cards (own text, no official art) */
+const COACH={
+push:{name:'Zangief',c:'#b8261d',t:'Bear Wrestler',line:"Every push-up is a bear you don't have to wrestle. So do the push-ups, comrade."},
+pull:{name:'Lee Sin',c:'#e0782a',t:'Temple Coach',line:"You can't see your own back muscles. I can't see anything. Train them anyway."},
+legs:{name:'Chun-Li',c:'#1a9a9a',t:'Leg Day Legend',line:'A hundred kicks a second starts with one slow squat. Sit lower.'},
+core:{name:'Braum',c:'#6aa8e0',t:'Big Shield',line:'A strong middle holds everything else up. Brace, breathe and hold, my friend!'}};
+const UNLOCK={
+push:[
+ {name:'Ken',c:'#ff6a00',t:'Hot-Headed Rival',line:'Real push-ups, finally. Now bring your hands together and make it hurt.'},
+ {name:'Guile',c:'#3a7d44',t:'Air Base Grinder',line:'Same form, every single rep. Discipline is just doing it right again.'},
+ {name:'Samson',c:'#b8261d',t:'Basement Berserker',line:'Every hard set makes the next one hit harder. Keep stacking.'},
+ {name:'Akuma',c:'#5a0e0e',t:'Raging Demon',line:'One arm. No mercy. You found the demon.'}],
+pull:[
+ {name:'Sylas',c:'#6a5acd',t:'Chainbreaker',line:'You pulled yourself out from under that table. Chains are next.'},
+ {name:'Jinx',c:'#e0408a',t:'Chaos Gunner',line:'Slow negatives are SO boring. Boring works, though. Ugh. Fine.'},
+ {name:'Darius',c:'#c1121f',t:'Noxian Hand',line:"Chin over the bar or it doesn't count. That is the rule."},
+ {name:'Azazel',c:'#2a1a12',t:'Basement Demon',line:'Legs up, chin over. Even the basement demons respect that.'}],
+legs:[
+ {name:'Cammy',c:'#1f6feb',t:'Spiral Kicker',line:'Split stance, straight back. Precision beats speed.'},
+ {name:'Ryu',c:'#c1121f',t:'Wandering Fighter',line:'The chair is your sparring partner now. Show up on every training day.'},
+ {name:'E. Honda',c:'#6a3fc0',t:'Sumo Champion',line:'Sumo is squats and eating. You already know both.'},
+ {name:'M. Bison',c:'#b23a8a',t:'Psycho Dictator',line:'A pistol squat with no help. Even I am impressed. Slightly.'}],
+core:[
+ {name:'Gragas',c:'#c97a35',t:'Brewmaster',line:"You held a plank? Great. Now go eat something, you're too light!"},
+ {name:'Cain',c:'#4a6fd6',t:'Lucky Survivor',line:'Lower back down, legs long. Luck has nothing to do with it.'},
+ {name:'Tahm Kench',c:'#3a8a5a',t:'River King',line:'Holding an L-sit, are we? Discipline like that is delicious.'},
+ {name:'The Forgotten',c:'#5e574d',t:'Bone Body',line:'Dead straight, like a bone. Dragon flag cleared.'}]};
+const RAR=['Coach','Common','Rare','Epic','Demon'];
+const GOF={};R.forEach(r=>{if(!GOF[r.who])GOF[r.who]=r})
+const mono=n=>n.split(/[\s.]+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+function emblem(ch){
+  const v='viewBox="0 0 100 100" class="emb" aria-hidden="true"';
+  if(!ch)return `<svg ${v}><circle cx="50" cy="50" r="44" fill="#0e1116" stroke="#3a4450" stroke-width="3" stroke-dasharray="8 6"/><text x="50" y="66" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="44" fill="#3a4450">?</text></svg>`;
+  const m=mono(ch.name),two=m.length>1,g=GOF[ch.name].g;
+  if(g==='league')return `<svg ${v}><polygon points="${hex(50,50,47)}" fill="#0a1428" stroke="#c8aa6e" stroke-width="4"/><polygon points="${hex(50,50,38)}" fill="${ch.c}33" stroke="${ch.c}" stroke-width="3"/><text x="50" y="${two?61:64}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${two?30:38}" fill="#e8cf95">${m}</text></svg>`;
+  if(g==='street-fighter')return `<svg ${v}><polygon points="24,12 98,12 76,88 2,88" fill="${ch.c}" stroke="#111" stroke-width="5"/><text x="50" y="${two?68:71}" text-anchor="middle" transform="translate(9 0) skewX(-8)" font-family="Bebas Neue,sans-serif" font-size="${two?50:60}" fill="#fff" stroke="#111" stroke-width="6" paint-order="stroke">${m}</text></svg>`;
+  return `<svg ${v}><path d="M50 6 C78 4 96 22 94 50 C96 80 74 96 48 94 C22 96 4 76 6 50 C4 22 24 8 50 6Z" fill="#efe2c8" stroke="#120b08" stroke-width="4"/><text x="50" y="${two?67:73}" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="${two?60:80}" fill="${ch.c}" stroke="${ch.c}" stroke-width="2">${m}</text></svg>`;
+}
+let freshCard='';
+function renderCards(){
+  let got=0,html='';
+  for(let r=0;r<5;r++)TR.forEach(l=>{
+    const ch=r?UNLOCK[l.id][r-1]:COACH[l.id],open=tcur[l.id]>=r,rec=GOF[ch.name];if(open)got++;
+    const key=l.id+r;
+    html+=open?`<article class="ccard r${r}${freshCard===key?' fresh':''}"><div class="ctop">${emblem(ch)}<span class="rar">${RAR[r]}</span></div><h4>${ch.name}</h4><p class="ttl">${ch.t} · ${l.name}</p><p class="cq">“${ch.line}”</p><a class="crec" href="#r-${rec.id}">${food(rec.id)}<span>Eat like ${ch.name}</span></a></article>`
+      :`<article class="ccard locked"><div class="ctop">${emblem()}<span class="rar">${RAR[r]}</span></div><h4>Locked</h4><p class="ttl">Reach ${lvl(l,r)} on ${l.name}</p></article>`});
+  document.getElementById('cards').innerHTML=html;
+  document.getElementById('cgot').textContent=`${got} of ${TR.length*5}`;
+  freshCard='';
+}
+const TKEY='bulkarcade-train';
+const tcur={push:0,pull:0,legs:0,core:0};
+try{const s=JSON.parse(localStorage.getItem(TKEY)||'null');if(s)TR.forEach(l=>{const v=+s[l.id];if(Number.isInteger(v)&&v>=0&&v<l.steps.length)tcur[l.id]=v})}catch(e){}
+const tsel={...tcur};
+const lvl=(l,i)=>i===l.steps.length-1?'Demon tier':`Level ${i+1}`;
+document.getElementById('ladders').innerHTML=TR.map(l=>`<article class="ladder" id="t-${l.id}"></article>`).join('');
+function renderLadder(l){
+  const c=tcur[l.id],s=tsel[l.id],st=l.steps[s],last=l.steps.length-1;
+  const nodes=l.steps.map((x,i)=>`<button type="button" class="node${i<c?' done':''}${i===c?' cur':''}${i===last?' demon':''}" data-node="${l.id}:${i}" aria-pressed="${i===s}" aria-label="${lvl(l,i)}: ${x.n}${i===c?' (your level)':''}">${pose(x.p)}<span>${i===last?'D':i+1}</span></button>`).join('');
+  const act=s!==c?`<button type="button" class="btn" data-set="${l.id}:${s}">Set as my level</button>`:s<last?`<button type="button" class="btn pri" data-up="${l.id}">Level up →</button>`:`<p class="tier d">Demon tier reached. Respect.</p>`;
+  const co=COACH[l.id];
+  document.getElementById('t-'+l.id).innerHTML=`<div><h3>${l.name}</h3><p class="fl">${l.fl}</p></div>
+  <div class="coach">${emblem(co)}<div><p class="tier">Coach · ${co.name}</p><p class="cq">“${co.line}”</p></div></div><div class="path">${nodes}</div>
+  <div class="detail">${pose(st.p)}<div><p class="tier${s===last?' d':''}">${s===last?'Demon tier':`Level ${s+1} of ${l.steps.length}`}${s===c?' · your level':s<c?' · cleared':''}</p><h4>${st.n}</h4><span class="goal">Goal: ${st.g}</span><p>${st.how}</p><ul>${st.cues.map(q=>`<li>${q}</li>`).join('')}</ul>${st.gear?`<p class="gear">${st.gear}</p>`:''}<div class="row">${act}</div></div></div>`;
+}
+function renderTraining(){
+  TR.forEach(renderLadder);
+  document.getElementById('slist').innerHTML=TR.map(l=>{const i=tcur[l.id],st=l.steps[i];return `<li>${pose(st.p)}<span><b>${st.n}</b><span class="who-s">${l.name} · ${lvl(l,i)}</span></span><span class="g">${st.g}</span></li>`}).join('');
+  document.getElementById('ro-training').innerHTML=TR.map(l=>`<a href="#t-${l.id}" data-jump="t-${l.id}">${emblem(COACH[l.id])}${l.name}</a>`).join('');
+  renderCards();
+  try{localStorage.setItem(TKEY,JSON.stringify(tcur))}catch(e){}
+}
+let tg=`<svg viewBox="0 0 1000 300" aria-hidden="true"><defs><filter id="glw" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1000" height="300" fill="#0b0e13"/>`;
+for(let i=-10;i<=30;i++)tg+=`<path d="M500 110 L${i*50} 300" stroke="#7ed957" stroke-opacity=".14" stroke-width="2"/>`;
+[116,126,140,160,186,220,262].forEach(y=>tg+=`<path d="M0 ${y} H1000" stroke="#7ed957" stroke-opacity=".14" stroke-width="2"/>`);
+tg+=`<text x="500" y="54" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="40" letter-spacing="6" fill="#eef2f5">FINAL FORMS</text><text x="500" y="86" text-anchor="middle" font-family="Rubik,sans-serif" font-size="20" fill="#a9b4bf">where every build path ends</text>`;
+TR.forEach((l,i)=>{const x=30+i*240,st=l.steps[l.steps.length-1];tg+=`<g style="color:#ff4a3d" filter="url(#glw)">${pose(st.p,'',`x="${x}" y="106" width="200" height="134"`)}</g><text x="${x+100}" y="268" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="22" fill="#eef2f5">${l.name.toUpperCase()}</text><text x="${x+100}" y="292" text-anchor="middle" font-family="Rubik,sans-serif" font-size="17" fill="#ff8a80">${st.n}</text>`});
+document.getElementById('art-training').innerHTML=tg+'</svg>';
+
 /* router */
 const views=[...document.querySelectorAll('.view')];
 const GAMES=['isaac','league','street-fighter'];
 function route(){
   const h=location.hash.slice(1);
-  let v=GAMES.includes(h)?h:'home';
+  let v=GAMES.includes(h)||h==='training'?h:'home';
   if(h.startsWith('r-')&&ALL[h.slice(2)])v=ALL[h.slice(2)].g;
+  if(h.startsWith('t-')&&document.getElementById(h))v='training';
   document.body.dataset.v=v;
   views.forEach(s=>s.hidden=s.dataset.v!==v);
   document.querySelectorAll('[data-nav]').forEach(n=>{const on=n.dataset.nav===(h==='build'?'build':v);if(on)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
@@ -611,7 +941,14 @@ function render(){
   save();
 }
 const toast=document.getElementById('toast');let tt;
+const pop=html=>{toast.innerHTML=html;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)};
 document.addEventListener('click',e=>{
+  const nd=e.target.closest('[data-node]');
+  if(nd){const[id,i]=nd.dataset.node.split(':');tsel[id]=+i;renderLadder(TR.find(l=>l.id===id));document.querySelector(`[data-node="${id}:${i}"]`).focus();return}
+  const se=e.target.closest('[data-set]');
+  if(se){const[id,i]=se.dataset.set.split(':');tcur[id]=+i;renderTraining();document.querySelector(`[data-node="${id}:${i}"]`).focus();return}
+  const up=e.target.closest('[data-up]');
+  if(up){const l=TR.find(x=>x.id===up.dataset.up),i=++tcur[l.id];tsel[l.id]=i;freshCard=l.id+i;renderTraining();document.querySelector(`[data-node="${l.id}:${i}"]`).focus();pop(`<span>Level up! ${l.name}: ${l.steps[i].n}. New card: <b>${UNLOCK[l.id][i-1].name}</b></span><a href="#t-cards">View card</a>`);return}
   const ad=e.target.closest('[data-add]');
   if(ad){const it=ALL[ad.dataset.add];build.push(it.id);render();toast.innerHTML=`<span>Added ${it.name} to today's build</span><a href="#build">View build</a>`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200);return}
   const rm=e.target.closest('[data-rm]');
@@ -623,7 +960,7 @@ document.getElementById('pups').innerHTML=PU.map(p=>`<div class="pup"><b>${p.nam
 document.getElementById('sample').addEventListener('click',()=>{build=SAMPLE.slice();render()});
 document.getElementById('clear').addEventListener('click',()=>{build=[];render()});
 tIn.addEventListener('input',()=>{const v=+tIn.value;if(v>=500&&v<=8000){target=v;render()}});
-render();route();
+render();renderTraining();route();
 }
 </script>
 </body>
