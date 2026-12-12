@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk Arcade Recipes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Cinzel:wght@700&family=Gochi+Hand&family=Nunito:wght@400;700&family=Nunito+Sans:wght@400;700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a fan cookbook with one hub and three game worlds
+   IDEA each game page behaves like that game's own screen: Isaac's item room, League's item shop, a fighting-game versus screen
+   PICTURE per page: top-down basement item room / hex item slots under a crescent moon / diagonal versus split with health bars
+   COLOUR hub: dark brown + XP green; Isaac: basement brown, paper, blood red; League: night navy, gold, hextech teal; SF: white, orange, blue, black
+   TYPE hub Rubik; Isaac Gochi Hand + Nunito; League Cinzel + Nunito Sans; SF Bebas Neue + Barlow
+   LAYOUT title across the top, wide picture beneath, recipe cards in columns; phone stacks title, picture, cards */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf),system-ui,sans-serif;transition:background .2s}
+body[data-v=home]{--bg:#17110d;--ink:#f6eee3;--mut:#cbbcab;--card:#241a14;--cink:#f6eee3;--cmut:#cbbcab;--acc:#7ed957;--line:#3d3027;--fo:#1a120d;--sw:3;--df:Rubik;--bf:Rubik;--off:#4a3a30}
+body[data-v=isaac]{--bg:#2b1d16;--ink:#f3e6cf;--mut:#dac8aa;--card:#efe2c8;--cink:#2a1a12;--cmut:#5b4636;--acc:#b8261d;--line:#2a1a12;--fo:#2a1a12;--sw:3.5;--df:"Gochi Hand";--bf:Nunito;--off:#cdbb9c}
+body[data-v=league]{--bg:#010a13;--ink:#f0e6d2;--mut:#aba595;--card:#0a1428;--cink:#f0e6d2;--cmut:#aba595;--acc:#c8aa6e;--acc2:#0ac8b9;--line:#785a28;--fo:#1a120d;--sw:2.5;--df:Cinzel;--bf:"Nunito Sans";--off:#2a3445}
+body[data-v=street-fighter]{color-scheme:light;--bg:#fff7ea;--ink:#111;--mut:#444;--card:#fff;--cink:#111;--cmut:#444;--acc:#ff6a00;--acc2:#1f6feb;--line:#111;--fo:#111;--sw:4;--df:"Bebas Neue";--bf:Barlow;--off:#ddd}
+h1,h2,h3{font-family:var(--df),Rubik,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px);margin-bottom:12px}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mut);font-size:17px;max-width:64ch}
+.view[hidden]{display:none}
+/* header */
+header{padding:12px max(5vw,16px);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px}
+.logo{font:800 22px Rubik,sans-serif;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:14px;height:14px;background:var(--acc);display:block;transform:rotate(45deg)}
+nav{display:flex;flex-wrap:wrap;gap:0 18px}
+nav a{text-decoration:none;color:var(--mut);padding:10px 0;font-weight:600}
+nav a:hover,nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--acc);text-underline-offset:6px}
+body[data-v=league] header{border-bottom:1px solid var(--acc);box-shadow:0 3px 0 #0a1428}
+body[data-v=street-fighter] header{background:#111;color:#fff;--mut:#d8d8d8;--ink:#fff;border:0}
+body[data-v=isaac] header{background:#1f140f}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* hub */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.gt{display:flex;flex-direction:column;text-decoration:none;min-height:380px;padding:22px;position:relative;overflow:hidden;transition:transform .15s}
+.gt:hover{transform:translateY(-4px)}
+.gt svg{width:100%;height:190px;margin:auto 0 8px}
+.gt h2{font-size:clamp(30px,3.4vw,40px)}
+.gt p{font-size:15px}
+.gt b{margin-top:12px;font-weight:700}
+.gt-i{background:#2b1d16;color:#f3e6cf;border:3px solid #120b08;border-radius:22px 8px 26px 10px/10px 24px 8px 22px}
+.gt-i h2{font-family:"Gochi Hand",cursive;font-weight:400}
+.gt-i b{color:#ff8a7a}
+.gt-l{background:radial-gradient(circle at 50% 70%,#0ac8b933,transparent 60%),#0a1428;color:#f0e6d2;border:2px solid #c8aa6e;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.gt-l h2{font-family:Cinzel,serif;color:#e8cf95}
+.gt-l b{color:#0ac8b9}
+.gt-s{background:linear-gradient(115deg,#ff6a00 0 55%,#1f6feb 55%);color:#fff;border:4px solid #111;box-shadow:8px 8px 0 #000}
+.gt-s h2{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(40px,4.4vw,54px);text-shadow:3px 3px 0 #111}
+.gt-s p,.gt-s b{text-shadow:1px 1px 0 #111}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;color:var(--mut)}
+.kpis b{color:var(--ink);font:800 26px Rubik,sans-serif;margin-right:6px}
+.alt{background:#1f1611;border-block:2px solid var(--line)}
+.buildgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.panel{background:var(--card);border:2px solid var(--line);padding:20px}
+#blist{list-style:none;margin:0 0 16px;padding:0}
+#blist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:6px 0;border-bottom:2px dashed var(--line)}
+#blist svg{width:44px;height:36px}
+#blist .k{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.who-s{display:block;font-size:13px;color:var(--mut)}
+.x{min-width:44px;min-height:44px;background:transparent;color:var(--mut);border:2px solid var(--line);cursor:pointer;font:500 15px Rubik,sans-serif}
+.x:hover{color:var(--ink);border-color:var(--mut)}
+.btn{font:500 15px Rubik,sans-serif;min-height:44px;padding:0 16px;background:var(--card);color:var(--ink);border:2px solid var(--line);cursor:pointer}
+.btn:hover{border-color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.empty{color:var(--mut);padding:8px 0 16px}
+.big{font:800 clamp(44px,7vw,64px)/1 Rubik,sans-serif;white-space:nowrap}
+.big small{font-size:22px;color:var(--mut);font-weight:500}
+.meter label{display:block;font-size:14px;color:var(--mut);margin:18px 0 6px}
+.meter input{font:500 16px Rubik,sans-serif;width:9em;min-height:44px;padding:0 12px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.xp{height:24px;background:var(--bg);border:2px solid #000;margin:18px 0 10px;position:relative;overflow:hidden}
+.xp i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,#7ed957 0 14px,#5fbf3a 14px 16px);transition:width .4s}
+.xp.over i{background:repeating-linear-gradient(90deg,#f2a33a 0 14px,#d98a22 14px 16px)}
+.pro{margin-top:14px;padding-top:14px;border-top:2px dashed var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--mut)}
+.pro b{color:var(--ink);font:800 22px Rubik,sans-serif;white-space:nowrap}
+.pups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.pup{background:var(--card);border:2px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.pup p{font-size:14px;color:var(--mut)}
+.pup .kc{font:800 20px Rubik,sans-serif;color:var(--acc);white-space:nowrap}
+.tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}
+.tips div{border-top:4px solid var(--acc);padding-top:12px}
+.tips h3{font-size:20px;margin-bottom:6px}
+.tips p{color:var(--mut);font-size:15px}
+/* game page heads */
+.ghead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:24px}
+.roster{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.roster a{text-decoration:none;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border:2px solid var(--line);font-weight:700}
+.art{max-width:1060px;margin:0 auto}
+.art svg{display:block;width:100%;height:auto}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}.gt{transition:none}}
+body[data-v=isaac] h1,body[data-v=isaac] h2,body[data-v=isaac] h3{font-weight:400}
+body[data-v=isaac] h1{font-size:clamp(40px,6vw,64px)}
+body[data-v=isaac] .roster a{background:#efe2c8;color:#2a1a12;border-radius:14px 4px 16px 6px/6px 14px 4px 16px}
+body[data-v=isaac] .art{border:4px solid #120b08;border-radius:30px 12px 34px 14px/14px 32px 12px 30px;overflow:hidden;box-shadow:6px 8px 0 #120b08}
+body[data-v=league] h1,body[data-v=league] h2{color:#e8cf95}
+body[data-v=league] .roster a{color:#c8aa6e;border-color:#785a28;background:#0a1428}
+body[data-v=league] .roster a:hover{border-color:#0ac8b9;color:#0ac8b9}
+body[data-v=league] .art{border:1px solid #785a28;outline:1px solid #c8aa6e55;outline-offset:6px}
+body[data-v=street-fighter] h1,body[data-v=street-fighter] h2,body[data-v=street-fighter] h3{font-weight:400;letter-spacing:.01em}
+body[data-v=street-fighter] h1{font-size:clamp(48px,7vw,84px);line-height:.95;transform:skewX(-7deg);transform-origin:left}
+body[data-v=street-fighter] .roster a{background:#111;color:#fff;transform:skewX(-8deg)}
+body[data-v=street-fighter] .art{border:5px solid #111;box-shadow:10px 10px 0 #111}
+/* recipe cards */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}
+body[data-v=street-fighter] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);color:var(--cink);display:flex;flex-direction:column;overflow:hidden}
+.pic{height:200px;display:grid;place-items:center;position:relative}
+.pic svg{width:min(260px,80%);height:180px}
+.cb{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.champ{font-weight:700;font-size:15px}
+.hook{color:var(--cmut);font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 12px}
+.stats b{display:block;font-size:20px;line-height:1.15;white-space:nowrap}
+.stats span{font-size:13px;color:var(--cmut)}
+.effort{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--cmut)}
+.effort svg{width:20px;height:18px}
+.card h4{margin:0 0 6px;font-size:15px}
+.card ul,.card ol{margin:0;padding-left:20px}
+.card li{margin-bottom:4px}
+.tip{font-size:15px;padding:10px 12px}
+.wp{font-weight:700}
+.add{margin-top:auto;min-height:46px;font:700 15px var(--bf),sans-serif;cursor:pointer;border:0}
+/* isaac cards */
+body[data-v=isaac] .card{border:3px solid #120b08;border-radius:22px 8px 26px 10px/10px 24px 8px 22px;box-shadow:5px 7px 0 #120b08}
+body[data-v=isaac] .card:nth-child(odd){transform:rotate(-.6deg)}
+body[data-v=isaac] .card:nth-child(even){transform:rotate(.5deg)}
+body[data-v=isaac] .pic{background:radial-gradient(ellipse at 50% 60%,#8d7058,#4a372a 75%);border-bottom:3px solid #120b08}
+body[data-v=isaac] .pic svg{filter:url(#wob)}
+body[data-v=isaac] .champ{font:400 22px "Gochi Hand",cursive;color:#b8261d}
+body[data-v=isaac] .card h3{font-size:30px}
+body[data-v=isaac] .stats{border:2px dashed #8a6f55;border-radius:10px}
+body[data-v=isaac] .stats b{font-family:"Gochi Hand",cursive;font-size:24px;font-weight:400}
+body[data-v=isaac] .tip{background:#e2d2b2;border-radius:10px 4px 12px 4px}
+body[data-v=isaac] .add{background:#b8261d;color:#fff4e4;font:400 22px "Gochi Hand",cursive;border-radius:14px 4px 16px 6px/6px 14px 4px 16px;border:3px solid #120b08}
+body[data-v=isaac] .add:hover{background:#9a1d15}
+body[data-v=isaac] .card ul li::marker{color:#b8261d}
+/* league cards */
+body[data-v=league] .card{background:linear-gradient(#0d1a33,#08111f);border:2px solid #785a28;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+body[data-v=league] .pic{background:radial-gradient(circle at 50% 55%,#0ac8b944,transparent 55%),linear-gradient(#0a1a30,#041020);border-bottom:1px solid #785a28}
+body[data-v=league] .champ{font-family:Cinzel,serif;color:#0ac8b9;font-size:16px}
+body[data-v=league] .card h3{color:#e8cf95;font-size:23px}
+body[data-v=league] .stats{border-block:1px solid #785a28}
+body[data-v=league] .stats b{color:#e8cf95}
+body[data-v=league] .tip{border-left:3px solid #0ac8b9;background:#0ac8b912}
+body[data-v=league] .add{background:linear-gradient(#1e2328,#14181c);color:#e8cf95;border:2px solid #c8aa6e;font-family:Cinzel,serif}
+body[data-v=league] .add:hover{border-color:#0ac8b9;color:#0ac8b9}
+body[data-v=league] .card ul li::marker,body[data-v=league] .card ol li::marker{color:#c8aa6e}
+body[data-v=league] .wp{color:#0ac8b9}
+/* street fighter cards */
+body[data-v=street-fighter] .card{border:4px solid #111;box-shadow:9px 9px 0 #111}
+body[data-v=street-fighter] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#ffb000,#ff6a00);border-bottom:4px solid #111}
+body[data-v=street-fighter] .card[data-who=Cammy] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#4f9bff,#1f6feb)}
+body[data-v=street-fighter] .card[data-who="Ryu"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#f25555,#c1121f)}
+body[data-v=street-fighter] .card[data-who="Chun-Li"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#5fd3d3,#1a9a9a)}
+body[data-v=street-fighter] .card[data-who="Guile"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#7fbf6a,#3a7d44)}
+body[data-v=street-fighter] .card[data-who="Zangief"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#ff7a59,#b8261d)}
+body[data-v=street-fighter] .card[data-who="E. Honda"] .pic{background:radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,#a88ae6,#6a3fc0)}
+body[data-v=street-fighter] .champ{position:absolute;left:14px;top:14px;font:400 36px/1 "Bebas Neue",sans-serif;background:#111;color:#fff;padding:6px 12px 4px;transform:skewX(-8deg)}
+body[data-v=street-fighter] .card h3{font-size:36px;line-height:.95}
+body[data-v=street-fighter] .stats{background:#111;color:#fff;--cmut:#ccc}
+body[data-v=street-fighter] .stats b{font:400 28px "Bebas Neue",sans-serif;color:#ffd23f}
+body[data-v=street-fighter] .tip{background:#fff1d6;border-left:6px solid #ff6a00}
+body[data-v=street-fighter] .card[data-who=Cammy] .tip{background:#e3eeff;border-color:#1f6feb}
+body[data-v=street-fighter] .add{background:#ff6a00;color:#111;font:400 26px "Bebas Neue",sans-serif;border:3px solid #111;box-shadow:4px 4px 0 #111}
+body[data-v=street-fighter] .card[data-who=Cammy] .add{background:#1f6feb;color:#fff}
+body[data-v=street-fighter] .add:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+.food .o>*{stroke:var(--fo);stroke-width:var(--sw);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:44px;padding-top:24px;border-top:2px solid var(--line)}
+.next a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:2px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:#111;color:#fff;padding:12px 16px;border:2px solid #7ed957;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px);transition:transform .25s;z-index:5;font:500 15px Rubik,sans-serif}
+#toast.on{transform:translate(-50%,0)}
+#toast a{color:#7ed957;font-weight:700;white-space:nowrap}
+@media(max-width:980px){body[data-v=street-fighter] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pups,.tips{grid-template-columns:repeat(2,minmax(0,1fr))}.ghead{grid-template-columns:minmax(0,1fr)}.roster{justify-content:flex-start}}
+@media(max-width:700px){.grid,.tiles,body[data-v=street-fighter] .grid{grid-template-columns:minmax(0,1fr)}.buildgrid{grid-template-columns:minmax(0,1fr)}.gt{min-height:0}.roster{display:none}nav{gap:0 14px}}
+@media(max-width:480px){.pups,.tips{grid-template-columns:minmax(0,1fr)}.cb{padding:16px}body[data-v=isaac] .card{transform:none!important}}
+</style>
+</head>
+<body data-v="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home"><i></i>Bulk Arcade</a>
+    <nav aria-label="Pages">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#isaac" data-nav="isaac">Isaac</a>
+      <a href="#league" data-nav="league">League</a>
+      <a href="#street-fighter" data-nav="street-fighter">Street Fighter</a>
+      <a href="#build" data-nav="build">Today's build</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="view" data-v="home">
+  <section class="band">
+    <div class="wrap">
+      <h1>Easy weight-gain recipes from your favourite games</h1>
+      <p class="lead">Lazy, calorie-dense meals, each one named after a character from The Binding of Isaac, League of Legends or Street Fighter. Pick a game to open its page.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="tiles">
+        <a class="gt gt-i" href="#isaac"><h2>The Binding of Isaac</h2><p>Item-room meals from Isaac's basement.</p><span id="t-isaac"></span><b>6 characters · 8 recipes →</b></a>
+        <a class="gt gt-l" href="#league"><h2>League of Legends</h2><p>An item shop of champion meals.</p><span id="t-league"></span><b>8 champions · 8 recipes →</b></a>
+        <a class="gt gt-s" href="#street-fighter"><h2>Street Fighter</h2><p>Fast, high-damage fighter fuel.</p><span id="t-sf"></span><b>7 fighters · 9 recipes →</b></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="build">
+    <div class="wrap">
+      <h2>Today's build</h2>
+      <p class="lead">Add recipes from any game page plus power-ups below, and see how close you are to your daily target. It starts with a sample day.</p>
+      <div class="buildgrid">
+        <div class="panel">
+          <ul id="blist"></ul>
+          <p class="empty" id="empty" hidden>Nothing here yet. Open a game page and add a recipe.</p>
+          <div class="row"><button type="button" class="btn" id="sample">Load sample day</button><button type="button" class="btn" id="clear">Clear build</button></div>
+        </div>
+        <div class="panel meter">
+          <div class="big"><span id="tk">0</span> <small>kcal</small></div>
+          <label for="target">Daily calorie target</label>
+          <input id="target" type="number" inputmode="numeric" min="1000" max="7000" step="100" value="3000">
+          <div class="xp" id="xp" role="progressbar" aria-label="Calories versus target" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+          <p id="msg"></p>
+          <div class="pro"><span>Protein in this build</span><b><span id="tp">0</span> g</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="powerups">
+    <div class="wrap">
+      <h2>Power-ups</h2>
+      <p class="lead">Quick add-ons that pile calories onto any meal without making the plate bigger.</p>
+      <div class="pups" id="pups"></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>How to bulk without the grind</h2>
+      <div class="tips">
+        <div><h3>Eat more often</h3><p>Four or five meals and snacks a day is easier than forcing down giant plates. Set reminders if you forget to eat.</p></div>
+        <div><h3>Drink some calories</h3><p>Shakes and whole milk go down much more easily than another plate when you're already full.</p></div>
+        <div><h3>Small, steady surplus</h3><p>A common goal is about 300 to 500 kcal a day above what you burn, roughly 0.25 to 0.5 kg gained a week.</p></div>
+        <div><h3>Protein plus lifting</h3><p>Around 1.6 g of protein per kg of body weight a day, plus strength training, helps more of the gain become muscle.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ISAAC -->
+<div class="view" data-v="isaac" hidden>
+  <section class="band">
+    <div class="wrap">
+      <div class="ghead">
+        <div><h1>Isaac's Basement Kitchen</h1><p class="lead">Eight item-room meals from Isaac and the rest of the basement crew, for days when you have zero energy to cook.</p></div>
+        <div class="roster" id="ro-isaac"></div>
+      </div>
+      <div class="art" id="art-isaac"></div>
+      <div class="grid" id="g-isaac"></div>
+      <div class="next"><a href="#home">← All games</a><a href="#league">Next: League of Legends →</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- LEAGUE -->
+<div class="view" data-v="league" hidden>
+  <section class="band">
+    <div class="wrap">
+      <div class="ghead">
+        <div><h1>The Champion's Item Shop</h1><p class="lead">Eight champion builds where the gold cost is calories. Buy them all and you'll scale into late game.</p></div>
+        <div class="roster" id="ro-league"></div>
+      </div>
+      <div class="art" id="art-league"></div>
+      <div class="grid" id="g-league"></div>
+      <div class="next"><a href="#isaac">← Binding of Isaac</a><a href="#street-fighter">Next: Street Fighter →</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- STREET FIGHTER -->
+<div class="view" data-v="street-fighter" hidden>
+  <section class="band">
+    <div class="wrap">
+      <div class="ghead">
+        <div><h1>World Warrior Kitchen</h1><p class="lead">Nine quick-hitting meals from seven fighters. Every round is over in 20 minutes or less.</p></div>
+        <div class="roster" id="ro-street-fighter"></div>
+      </div>
+      <div class="art" id="art-sf"></div>
+      <div class="grid" id="g-street-fighter"></div>
+      <div class="next"><a href="#league">← League of Legends</a><a href="#home">Back to all games →</a></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Calories and protein are rough estimates per serving and change with brands and portions. If you're losing weight without trying, or have a medical condition, check with a doctor or dietitian.</p>
+    <p>Unofficial fan project, not affiliated with or endorsed by Nicalis, Riot Games or Capcom. Character and game names belong to their owners.</p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* food illustrations, 120x100 */
+const BOWL=(c)=>`<g class="o"><path d="M44 90 H76 L72 97 H48Z" fill="${c}"/><path d="M12 52 H108 Q105 92 60 92 Q15 92 12 52Z" fill="${c}"/></g><path d="M22 60 Q30 80 50 86" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>`;
+const DOME=(c)=>`<g class="o"><path d="M16 54 Q60 12 104 54Z" fill="${c}"/></g>`;
+const dots=(arr,c,r)=>arr.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+const FOOD={
+shake:`<g class="o"><rect x="62" y="0" width="7" height="44" rx="3" transform="rotate(16 66 22)" fill="#e0503f"/><path d="M34 28 H86 L78 94 H42Z" fill="#d9a066"/><path d="M33 28 Q60 8 87 28Z" fill="#fff3e0"/><circle cx="88" cy="30" r="10" fill="#f6dc6a"/></g><path d="M44 38 L49 86" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="30" r="4" fill="#e9c34a"/>`,
+toastie:`<g class="o"><path d="M14 66 H106 V76 Q106 86 96 86 H24 Q14 86 14 76Z" fill="#e3a65a"/><rect x="14" y="56" width="92" height="10" fill="#e98b8b"/><path d="M12 50 H108 L102 62 L94 54 L86 66 L76 55 L66 68 L56 55 L46 64 L36 54 L26 62 L18 55Z" fill="#f2c230"/><path d="M14 50 Q14 28 34 28 H86 Q106 28 106 50Z" fill="#e3a65a"/></g><path d="M38 34 L48 46 M58 34 L68 46 M78 34 L88 46" stroke="#a8612b" stroke-width="5" stroke-linecap="round"/>`,
+mac:DOME('#f2c230')+[[34,44],[50,36],[66,34],[80,42],[44,50],[60,46],[74,50],[90,50]].map(([x,y])=>`<path d="M${x-6} ${y} q6 -8 12 0" fill="none" stroke="#c9971c" stroke-width="3.5" stroke-linecap="round"/>`).join('')+dots([[40,42],[70,40],[56,50],[84,47]],'#b5442e',3.5)+BOWL('#3f7fbf'),
+rice:`<path d="M86 4 L62 50 M100 8 L70 50" stroke="#a8693a" stroke-width="5" stroke-linecap="round"/>`+DOME('#f7f3ea')+dots([[34,46],[48,40],[72,38],[86,48],[60,48]],'#6fbf3c',3.5)+`<rect x="52" y="30" width="12" height="9" rx="3" fill="#d9a066"/><rect x="76" y="42" width="12" height="9" rx="3" fill="#d9a066"/><rect x="30" y="38" width="11" height="8" rx="3" fill="#d9a066"/>`+dots([[42,48],[66,44],[90,42]],'#f7d046',3)+BOWL('#c0392b'),
+burrito:`<g transform="rotate(-12 60 50)"><g class="o"><rect x="8" y="28" width="94" height="44" rx="22" fill="#e9c98b"/><ellipse cx="98" cy="50" rx="13" ry="22" fill="#f7e2b5"/></g><path d="M34 29 Q44 50 34 71 M58 29 Q66 50 58 71" stroke="#c9a066" stroke-width="3" fill="none"/>${dots([[96,40],[102,52]],'#f7f3ea',4)}${dots([[93,52],[99,62]],'#7a1f1f',3.5)}${dots([[101,44],[94,60]],'#f2c230',3)}${dots([[97,47],[104,58]],'#6b3d22',3)}</g>`,
+oats:`<rect x="30" y="20" width="60" height="74" rx="10" fill="#e6eef2"/><path d="M30 44 H90 V84 Q90 94 80 94 H40 Q30 94 30 84Z" fill="#e3c99a"/><rect x="30" y="58" width="60" height="8" fill="#fbf6ee"/>`+dots([[40,38],[66,34],[82,40]],'#4a6fd6',5.5)+dots([[54,34],[76,30]],'#d6345a',5.5)+`<ellipse cx="47" cy="30" rx="5" ry="3" fill="#8fbf4a"/><ellipse cx="72" cy="40" rx="5" ry="3" fill="#8fbf4a"/><rect x="58" y="24" width="9" height="4" rx="2" fill="#fff" transform="rotate(-20 62 26)"/><rect x="84" y="28" width="8" height="4" rx="2" fill="#fff" transform="rotate(25 88 30)"/>`+dots([[50,50],[62,74],[74,52],[44,80],[80,78]],'#2a2420',1.6)+`<g class="o"><rect x="30" y="20" width="60" height="74" rx="10" fill="none"/></g><path d="M37 30 V84" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>`,
+chicken:DOME('#f7f3ea')+`<g class="o"><rect x="30" y="30" width="18" height="14" rx="6" fill="#c9662b"/><rect x="50" y="24" width="18" height="14" rx="6" fill="#c9662b"/><rect x="62" y="38" width="18" height="14" rx="6" fill="#c9662b"/><path d="M80 30 Q98 30 98 48 Q86 46 80 30Z" fill="#9bcf5a"/></g>`+dots([[36,34],[56,28],[68,42]],'#f0a050',2.5)+`<circle cx="42" cy="50" r="4" fill="none" stroke="#e0302a" stroke-width="2.5"/><circle cx="88" cy="50" r="4" fill="none" stroke="#e0302a" stroke-width="2.5"/>`+BOWL('#efe8dc'),
+beans:`<g class="o"><rect x="14" y="30" width="92" height="62" rx="12" fill="#e3a65a"/></g><rect x="22" y="38" width="76" height="46" rx="8" fill="#f4d29a"/><g class="o"><path d="M24 58 Q30 36 60 40 Q92 36 98 60 Q96 78 60 78 Q26 80 24 58Z" fill="#d4541f"/></g>`+[[34,56],[44,48],[56,60],[70,50],[84,58],[48,68],[64,70],[78,68],[38,64],[60,48]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.5" fill="#f07a3a"/>`).join('')+`<g class="o"><path d="M46 22 Q60 8 76 18 Q92 18 88 34 Q86 46 70 44 Q54 50 46 40 Q36 32 46 22Z" fill="#fffdf7"/><circle cx="66" cy="30" r="9" fill="#f7b500"/></g><path d="M30 46 l10 -4 M84 70 l8 4" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>`,
+dogs:`<g class="o"><path d="M10 56 Q10 40 28 40 H92 Q110 40 110 56 Q110 74 92 74 H28 Q10 74 10 56Z" fill="#e3a65a"/><rect x="6" y="44" width="108" height="16" rx="8" fill="#b5442e"/></g><path d="M16 50 Q24 44 32 50 T48 50 T64 50 T80 50 T96 50 T106 48" fill="none" stroke="#f6c400" stroke-width="4" stroke-linecap="round"/><path d="M24 58 l4 8 M44 58 l3 9 M70 58 l3 8 M90 58 l3 7" stroke="#f2c230" stroke-width="5" stroke-linecap="round"/>`+dots([[30,44],[52,42],[74,44],[96,44]],'#8a5a2b',3),
+mash:`<g class="o"><ellipse cx="60" cy="66" rx="56" ry="28" fill="#f7f4ee"/><path d="M22 62 Q18 44 36 42 Q44 30 58 38 Q70 32 74 46 Q86 50 76 64 Q60 74 44 70 Q24 72 22 62Z" fill="#f3e3b5"/><path d="M40 58 Q56 50 74 60 Q70 72 52 70 Q38 70 40 58Z" fill="#7a4a2b"/><rect x="64" y="40" width="44" height="14" rx="7" fill="#a0522d" transform="rotate(-10 86 47)"/><rect x="66" y="56" width="44" height="14" rx="7" fill="#a0522d" transform="rotate(4 88 63)"/><rect x="60" y="72" width="44" height="14" rx="7" fill="#a0522d" transform="rotate(12 82 79)"/></g>`+dots([[30,80],[38,84],[24,74],[44,82]],'#6fbf3c',3.5)+`<path d="M72 44 h22 M74 60 h22 M68 76 h20" stroke="#d07a4a" stroke-width="3" stroke-linecap="round"/>`
+,
+pancakes:`<g class="o"><ellipse cx="60" cy="84" rx="44" ry="11" fill="#d99a4e"/><ellipse cx="60" cy="70" rx="42" ry="11" fill="#e8ae5f"/><ellipse cx="60" cy="56" rx="40" ry="11" fill="#e8ae5f"/><ellipse cx="60" cy="44" rx="38" ry="10" fill="#f2c27a"/></g><path d="M28 46 Q26 60 30 68 Q35 60 34 50Z M88 46 Q93 62 89 74 Q84 64 84 52Z" fill="#8a3f12"/><path d="M40 42 Q52 34 64 42 Q72 48 80 40" fill="none" stroke="#b5763a" stroke-width="5" stroke-linecap="round"/>`+dots([[42,38],[76,40]],'#f6dc6a',6)+`<g class="o"><rect x="52" y="30" width="16" height="10" rx="2" fill="#ffe27a"/></g>`,
+potato:`<g class="o"><ellipse cx="60" cy="76" rx="54" ry="20" fill="#f4f1ea"/><path d="M18 60 Q14 34 46 30 Q60 26 76 30 Q108 34 102 60 Q98 80 60 80 Q22 80 18 60Z" fill="#a8693a"/><path d="M28 52 Q60 38 92 52 Q86 68 60 68 Q34 68 28 52Z" fill="#f5e3b0"/><path d="M42 42 Q60 30 80 42 Q76 56 60 56 Q46 56 42 42Z" fill="#d8c8bc"/><rect x="52" y="32" width="16" height="11" rx="2" fill="#ffe27a" transform="rotate(-8 60 38)"/></g><path d="M40 50 l8 4 M72 48 l8 -3 M58 58 l6 3 M48 40 l6 -4" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>`,
+mugcake:`<g class="o"><path d="M86 46 H96 Q110 46 110 62 Q110 78 96 78 H86 V70 H96 Q102 70 102 62 Q102 54 96 54 H86Z" fill="#c0392b"/><rect x="22" y="40" width="66" height="54" rx="8" fill="#c0392b"/><path d="M20 46 Q20 22 55 22 Q90 22 90 46Z" fill="#5a3320"/><path d="M38 26 Q38 6 57 6 Q76 6 74 26 Q57 32 38 26Z" fill="#fff6ea"/></g>`+dots([[32,38],[46,32],[70,36],[80,42],[56,40]],'#21130a',2.6)+`<path d="M30 60 V84" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>`,
+nachos:`<g class="o"><ellipse cx="60" cy="74" rx="56" ry="22" fill="#f4f1ea"/><polygon points="16,72 34,40 52,74" fill="#f2b84b"/><polygon points="66,74 86,40 106,72" fill="#f2b84b"/><polygon points="36,70 58,26 80,68" fill="#f6c45a"/><polygon points="24,60 40,36 56,62" fill="#f2b84b"/></g><path d="M30 58 Q44 50 58 56 Q70 50 92 58 Q88 66 76 62 Q64 70 50 64 Q38 68 30 58Z" fill="#ffcc33"/>`+dots([[42,52],[70,50],[84,60],[56,62]],'#d33a2c',4)+`<g class="o"><path d="M52 44 Q60 36 68 44 Q66 52 58 52 Q50 50 52 44Z" fill="#fffdf7"/></g>`+[[36,62],[78,54],[64,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#4a9e3a" stroke-width="3"/>`).join(''),
+traybake:`<g class="o"><rect x="8" y="34" width="104" height="58" rx="6" fill="#4a4a4a"/><rect x="14" y="40" width="92" height="46" rx="4" fill="#5c5c5c"/><path d="M20 60 Q20 44 38 44 Q56 44 56 60 Q56 76 38 76 Q20 76 20 60Z" fill="#c97a35"/><path d="M60 58 Q60 44 78 44 Q96 44 96 58 Q96 74 78 74 Q60 74 60 58Z" fill="#c97a35"/></g>`+dots([[30,52],[70,52]],'#e9a35a',5)+`<g class="o">${[[24,80],[54,80],[98,80],[100,48],[58,48]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#e8c45a"/>`).join('')}</g>`+dots([[44,66],[86,64],[50,54],[90,52]],'#4a9e3a',2.2),
+hash:`<g class="o"><rect x="90" y="52" width="30" height="11" rx="5" fill="#2a2a2a"/><circle cx="54" cy="58" r="44" fill="#2f2f2f"/><circle cx="54" cy="58" r="36" fill="#3d3d3d"/><rect x="24" y="40" width="24" height="17" rx="5" fill="#e0a84a" transform="rotate(-10 36 48)"/><rect x="50" y="64" width="24" height="17" rx="5" fill="#e0a84a" transform="rotate(8 62 72)"/><path d="M24 70 q8 -6 16 0 q8 6 16 0 v7 q-8 6 -16 0 q-8 -6 -16 0Z" fill="#b5442e"/><path d="M58 32 Q72 26 82 36 Q90 48 78 54 Q64 58 58 48 Q52 40 58 32Z" fill="#fffdf7"/><circle cx="70" cy="43" r="7" fill="#f7b500"/></g>`+dots([[30,46],[58,72]],'#f2c230',3),
+fries:`<g class="o">${[[28,14,-12],[40,6,-5],[52,10,0],[64,4,4],[76,12,10],[86,20,16]].map(([x,y,r])=>`<rect x="${x}" y="${y}" width="9" height="48" rx="2" fill="#f6c445" transform="rotate(${r} ${x+4} ${y+24})"/>`).join('')}<path d="M24 44 H96 L87 94 H33Z" fill="#d7263d"/></g><path d="M30 26 Q40 34 50 24 T70 24 T90 28" fill="none" stroke="#ffcc33" stroke-width="5" stroke-linecap="round"/>`+dots([[38,30],[60,22],[80,30]],'#8a2f1f',3.2)+`<path d="M38 54 L42 86" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>`,
+ramen:`<path d="M84 2 L66 46 M98 6 L74 46" stroke="#a8693a" stroke-width="5" stroke-linecap="round"/><g class="o"><ellipse cx="60" cy="52" rx="48" ry="13" fill="#e9a35a"/></g><path d="M22 52 q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="#f6dd8a" stroke-width="3.5"/><g class="o"><ellipse cx="38" cy="46" rx="11" ry="8" fill="#fffdf7"/><ellipse cx="56" cy="44" rx="11" ry="8" fill="#fffdf7"/><rect x="70" y="38" width="20" height="12" rx="3" fill="#f2dcc4"/></g>`+dots([[38,46],[56,44]],'#f7a000',4.5)+dots([[30,54],[86,54],[94,48]],'#6fbf3c',3)+BOWL('#2b2b2b'),
+katsu:`<g class="o"><ellipse cx="60" cy="66" rx="56" ry="28" fill="#f7f4ee"/><path d="M12 64 Q14 40 42 42 Q58 44 56 66 Q48 84 28 80 Q12 76 12 64Z" fill="#f7f3ea"/><path d="M50 60 Q68 44 96 52 Q112 62 100 76 Q82 88 62 82 Q46 74 50 60Z" fill="#a0601f"/>${[56,72,88].map(x=>`<rect x="${x}" y="42" width="15" height="30" rx="3" fill="#d99a3e" transform="rotate(14 ${x+7} 57)"/>`).join('')}</g>`+dots([[62,50],[78,54],[94,58],[66,62]],'#b87a2a',2),
+dumplings:DOME('#f3e2a6')+`<path d="M26 50 q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t10 0" fill="none" stroke="#d9bf6a" stroke-width="3"/><g class="o">${[[30,44],[52,36],[74,40]].map(([x,y])=>`<path d="M${x} ${y+10} Q${x+10} ${y-10} ${x+22} ${y+10}Z" fill="#f7efe0"/>`).join('')}</g>`+dots([[46,48],[70,50],[90,46]],'#6fbf3c',3)+dots([[38,40],[64,34],[86,38]],'#fff',1.6)+BOWL('#1f6feb'),
+burger:`<g class="o"><path d="M18 80 H102 Q102 92 90 92 H30 Q18 92 18 80Z" fill="#e3a65a"/><rect x="14" y="68" width="92" height="12" rx="6" fill="#6b3d22"/><path d="M16 66 H104 L96 74 L88 68 L78 76 L68 68 L58 76 L48 68 L38 74 L28 68Z" fill="#f2c230"/><rect x="14" y="54" width="92" height="12" rx="6" fill="#6b3d22"/><path d="M14 52 H106 L98 60 L90 54 L80 60 L70 54 L60 60 L50 54 L40 60 L30 54 L22 60Z" fill="#f2c230"/><path d="M12 46 Q20 40 30 46 Q40 40 50 46 Q60 40 70 46 Q80 40 90 46 Q100 40 108 46 V52 H12Z" fill="#7cc04a"/><path d="M16 46 Q16 12 60 12 Q104 12 104 46Z" fill="#e3a65a"/></g>`+[[40,26],[56,20],[72,24],[86,32],[48,36],[66,34]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" fill="#fff3d0"/>`).join(''),
+stroganoff:DOME('#f0dca0')+`<path d="M26 50 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0 t10 0" fill="none" stroke="#d9bf6a" stroke-width="3"/><g class="o"><path d="M34 44 Q46 30 64 32 Q84 32 88 46 Q74 54 60 52 Q42 54 34 44Z" fill="#b07a4a"/><rect x="44" y="36" width="12" height="8" rx="3" fill="#6b3d22"/><rect x="66" y="38" width="12" height="8" rx="3" fill="#6b3d22"/><path d="M56 34 Q62 26 68 34Z" fill="#c9b39a"/></g>`+dots([[50,48],[74,46],[60,40]],'#4a9e3a',2.2)+BOWL('#e8e0d0'),
+chanko:`<g class="o"><rect x="0" y="50" width="18" height="10" rx="4" fill="#3a3a3a"/><rect x="102" y="50" width="18" height="10" rx="4" fill="#3a3a3a"/><ellipse cx="60" cy="50" rx="48" ry="14" fill="#e9c98b"/></g><path d="M22 48 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="#fff6dc" stroke-width="4"/><g class="o"><rect x="28" y="38" width="12" height="10" rx="2" fill="#fbf6ee"/><rect x="78" y="40" width="12" height="10" rx="2" fill="#fbf6ee"/><path d="M44 46 Q50 34 62 38 Q66 46 56 48Z" fill="#9bcf5a"/><ellipse cx="66" cy="44" rx="9" ry="6" fill="#fffdf7"/></g><circle cx="66" cy="44" r="3.5" fill="#f7b500"/><rect x="84" y="50" width="10" height="6" rx="2" fill="#f2dcc4"/><g class="o"><path d="M12 50 H108 V78 Q108 94 92 94 H28 Q12 94 12 78Z" fill="#3a3a3a"/></g><path d="M22 60 Q24 82 40 88" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>`
+};
+FOOD.chocshake=FOOD.shake.replace('#d9a066','#6b3d22');
+FOOD.caesar=FOOD.burrito.replace(/#f7f3ea/g,'#9bcf5a').replace(/#7a1f1f/g,'#f4efe2').replace(/#6b3d22/g,'#e8d9a8');
+const food=(id,cls='')=>`<svg class="food ${cls}" viewBox="0 0 120 100" aria-hidden="true">${FOOD[id]}</svg>`;
+
+const R=[
+{id:'shake',g:'isaac',who:'Isaac',name:"Isaac's Brimstone Banana Shake",kcal:770,pro:27,time:'5 min',eff:1,
+ hook:'Isaac charges it overnight and unleashes it at breakfast. One glass clears the whole room.',
+ ing:['400 ml whole milk','1 large banana (frozen makes it thicker)','2 tbsp peanut butter','40 g rolled oats','1 tbsp honey','Optional: 1 scoop protein powder (+120 kcal, +24 g protein)'],
+ steps:['Pour the milk into a blender first, then add everything else.','Blend for 30 to 45 seconds until smooth.','Drink it with breakfast or between meals.'],
+ tip:'Drinking calories is the easiest way to eat more without feeling stuffed.'},
+{id:'toastie',g:'isaac',who:'Isaac',name:"Isaac's Treasure Room Toastie",kcal:700,pro:36,time:'10 min',eff:2,
+ hook:'Found on a pedestal in the treasure room. Isaac always picks it up.',
+ ing:['2 slices bread','20 g soft butter','60 g grated cheddar','2 slices ham','1 egg','1 tsp oil'],
+ steps:['Butter the outside of both slices of bread.','Fry the egg in the oil for 2 to 3 minutes, then set it aside.','Put one slice butter-side down in the pan. Layer half the cheese, the ham, the egg and the rest of the cheese. Top with the other slice, butter-side up.','Cook on medium for 2 to 3 minutes per side, pressing down, until golden and melted.'],
+ tip:'No pan? A sandwich press or grill works the same way.'},
+{id:'mac',g:'isaac',who:'Isaac',name:"Isaac's Boss Rush Mac & Cheese",kcal:990,pro:46,time:'15 min',eff:3,
+ hook:"Wave after wave of cheese, built to get Isaac through Mom's longest boss rush.",
+ ing:['100 g macaroni (dry)','3 rashers bacon or 2 slices ham','15 g butter','100 ml whole milk','80 g grated cheddar','Black pepper'],
+ steps:['Boil the macaroni in salted water for about 9 minutes.','Meanwhile, fry the bacon until crispy, then chop it.','Drain the pasta and put it back in the pot on low heat with the butter and milk.','Stir in the cheese until saucy, then mix in the bacon and pepper.'],
+ tip:'Make a double batch. It reheats well in the microwave with a splash of milk.'},
+{id:'rice',g:'league',who:'Lee Sin',name:"Lee Sin's Dragon's Rage Fried Rice",kcal:1020,pro:51,time:'12 min',eff:2,
+ hook:'Lee Sin could cook this blindfolded. You get four steps and one pan.',
+ ing:['250 g pouch of cooked rice','2 eggs','120 g cooked chicken pieces','80 g frozen peas','1.5 tbsp oil','2 tbsp soy sauce','1 spring onion (optional)'],
+ steps:['Heat 1 tbsp oil on high. Scramble the eggs for about 1 minute, then push them to the side.','Add the rest of the oil, the rice (squeeze the pouch to break it up) and the peas. Fry for 3 minutes.','Add the chicken and soy sauce and toss for 2 minutes until hot.','Slice the spring onion over the top.'],
+ tip:'Ready-cooked rice pouches and pre-cooked chicken make this almost no effort.'},
+{id:'burrito',g:'league',who:'Sylas',name:"Sylas's Unshackled Burrito",kcal:1000,pro:47,time:'15 min',eff:3,
+ hook:'Sylas steals the best parts of three other dinners and wraps them up as his own.',
+ ing:['1 large tortilla wrap','100 g beef mince','1 tbsp taco seasoning','100 g kidney beans, drained','125 g microwave rice','40 g grated cheese','2 tbsp sour cream'],
+ steps:['Brown the mince in a dry pan for 5 minutes. Add the seasoning, beans and a splash of water and simmer for 3 minutes.','Heat the rice following the packet.','Warm the tortilla in the microwave for 20 seconds.','Pile rice, mince, cheese and sour cream in the middle. Fold in the sides and roll it up tight.'],
+ tip:'Toast it seam-side down in the hot pan for 1 minute so it holds together.'},
+{id:'oats',g:'league',who:'Aphelios',name:"Aphelios's Five-Weapon Moon Oats",kcal:925,pro:33,time:'5 min',note:'+ overnight',eff:1,
+ hook:"One topping for each of Aphelios's five weapons. Prep it at night and let the moon do the work.",
+ ing:['80 g rolled oats','250 ml whole milk','150 g full-fat Greek yogurt','<span class="wp">Calibrum:</span> 20 g pistachios','<span class="wp">Severum:</span> 1 tbsp raspberry jam','<span class="wp">Gravitum:</span> 1 tbsp chia seeds','<span class="wp">Infernum:</span> 50 g blueberries','<span class="wp">Crescendum:</span> 10 g coconut flakes'],
+ steps:['In a jar or tub, mix the oats, milk, yogurt and chia seeds.','Put the lid on and leave it in the fridge overnight (at least 4 hours).','In the morning, swirl in the jam and top with the blueberries, pistachios and coconut.'],
+ tip:'Make three jars on Sunday and breakfast is sorted until Wednesday.'},
+{id:'chicken',g:'street-fighter',who:'Ken',name:"Ken's Shoryuken Hot Honey Chicken",kcal:1090,pro:48,time:'15 min',eff:3,
+ hook:'Hot, sweet and rising fast. Ken lands this one in fifteen minutes.',
+ ing:['250 g pouch of cooked rice','150 g cooked chicken pieces','1 tbsp oil','15 g butter','1.5 tbsp honey','1 tsp sriracha or a pinch of chilli flakes','½ avocado'],
+ steps:['Fry the chicken in the oil on medium-high for 4 to 5 minutes until the edges crisp up.','Turn the heat down, add the butter, honey and sriracha, and toss for 1 minute until sticky.','Heat the rice.','Put the rice in a bowl, add the chicken and pour over the pan sauce. Top with sliced avocado.'],
+ tip:'Using raw chicken thigh instead? Fry it 8 to 10 minutes until there is no pink inside.'},
+{id:'dogs',g:'street-fighter',who:'Ken',name:"Ken's Hadoken Cheese Dogs",kcal:870,pro:31,time:'10 min',eff:1,
+ hook:"Ken's fireball, in a bun. Two loaded dogs, thrown together in ten minutes.",
+ ing:['2 hot dog buns','2 large frankfurters','40 g grated cheddar','1 tbsp mayonnaise','2 tbsp crispy fried onions','Ketchup and mustard'],
+ steps:['Simmer the frankfurters in water for 4 to 5 minutes (or follow the pack).','Split the buns and spread the mayo inside.','Add the frankfurters, top with cheese and microwave for 20 seconds to melt it.','Zigzag ketchup and mustard on top and scatter the crispy onions.'],
+ tip:'Toast the buns cut-side down in a dry pan for 1 minute for extra crunch.'},
+{id:'beans',g:'street-fighter',who:'Cammy',name:"Cammy's Cannon Spike Beans on Toast",kcal:1040,pro:50,time:'10 min',eff:2,
+ hook:'Proper British fuel, upgraded with cheese and two eggs. Fast and direct, just like Cammy.',
+ ing:['1 tin (415 g) baked beans','2 thick slices bread','20 g butter','50 g grated cheddar','2 eggs','1 tsp oil'],
+ steps:['Heat the beans in a pan or the microwave for about 3 minutes.','Toast the bread and butter it.','Fry the eggs in the oil for 2 to 3 minutes.','Pour the beans over the toast, scatter the cheese on so it melts, and put the eggs on top.'],
+ tip:'Add a few drops of hot sauce or Worcestershire sauce for more flavour.'},
+{id:'mash',g:'street-fighter',who:'Cammy',name:"Cammy's Spiral Arrow Sausage & Mash",kcal:1025,pro:33,time:'20 min',eff:2,
+ hook:'A Delta Red classic. Sausages, buttery mash and gravy, on one plate.',
+ ing:['3 pork sausages','400 g pack ready-made mash','15 g butter','80 g frozen peas','Gravy granules for 1 portion'],
+ steps:['Fry the sausages on medium for 12 to 15 minutes, turning often, until there is no pink inside.','Heat the mash in the microwave following the pack and stir in the butter.','Microwave the peas with a splash of water for 2 minutes.','Make the gravy with boiling water. Plate up the mash, sausages and peas, then pour over the gravy.'],
+ tip:'Instant mash made with whole milk instead of water adds even more calories.'},
+{id:'pancakes',g:'isaac',who:'Magdalene',name:"Magdalene's Yum Heart Pancakes",kcal:1025,pro:30,time:'15 min',eff:2,
+ hook:'Magdalene heals with a Yum Heart. This stack heals hunger: peanut butter, banana and syrup on top.',
+ ing:['100 g self-raising flour','1 egg','150 ml whole milk','1 tbsp sugar','15 g butter (for the pan)','2 tbsp peanut butter','1 banana','1 tbsp maple or golden syrup'],
+ steps:['Whisk the flour, sugar, egg and milk into a thick batter.','Melt a little butter in a pan on medium heat. Add 3 or 4 small spoonfuls of batter and cook for 1 to 2 minutes until bubbles appear, then flip and cook 1 minute more.','Repeat with the rest of the butter and batter.','Stack them up and top with peanut butter, sliced banana and syrup.'],
+ tip:'Short on time? A ready-made shake-and-pour pancake mix works fine.'},
+{id:'potato',g:'isaac',who:'Cain',name:"Cain's Lucky Foot Jacket Potato",kcal:870,pro:48,time:'15 min',eff:1,
+ hook:'Cain trusts his Lucky Foot. You can trust the microwave: no oven needed for this one.',
+ ing:['1 large baking potato (about 300 g)','20 g butter','1 tin tuna (110 g drained)','1.5 tbsp mayonnaise','60 g grated cheddar','Salt and pepper'],
+ steps:['Prick the potato all over with a fork. Microwave on high for 8 to 10 minutes, turning halfway, until soft in the middle.','Mix the tuna with the mayo and some pepper.','Cut the potato open and mash the butter into the inside.','Pile on the tuna mayo, then the cheese, and microwave for 30 seconds to melt it.'],
+ tip:'For crispy skin, finish it in a hot oven or air fryer for 10 minutes.'},
+{id:'mugcake',g:'isaac',who:'Judas',name:"Judas's Devil Deal Mug Cake",kcal:890,pro:17,time:'5 min',eff:1,
+ hook:'Judas always takes the devil deal. This one only costs you 90 seconds in the microwave.',
+ ing:['4 tbsp self-raising flour','3 tbsp sugar','2 tbsp cocoa powder','1 egg','3 tbsp whole milk','2 tbsp vegetable oil','20 g chocolate chips','1 scoop vanilla ice cream'],
+ steps:['In a large mug, mix the flour, sugar and cocoa.','Beat in the egg, milk and oil until smooth, then stir in the chocolate chips.','Microwave on high for 70 to 90 seconds until risen and just set.','Let it cool for 1 minute, then top with the ice cream.'],
+ tip:'It is lower in protein than the rest, so eat it as an extra snack, not instead of a meal.'},
+{id:'nachos',g:'isaac',who:'Azazel',name:"Azazel's Hellfire Nachos",kcal:940,pro:44,time:'15 min',eff:2,
+ hook:'Azazel breathes fire at close range. These nachos hit just as hard, with chilli beef and jalapeños.',
+ ing:['60 g tortilla chips','100 g beef mince','1 tbsp taco seasoning','100 g kidney beans, drained','3 tbsp salsa','50 g grated cheese','2 tbsp sour cream','Sliced jalapeños'],
+ steps:['Brown the mince for 5 minutes. Add the seasoning, beans and a splash of water and simmer for 3 minutes.','Spread the chips on an ovenproof plate or tray, spoon over the beef and cover with the cheese.','Grill for 2 minutes (or microwave for 1 minute) until the cheese melts.','Top with salsa, sour cream and jalapeños.'],
+ tip:"Make double the beef and use the rest for Sylas's burrito tomorrow."},
+{id:'traybake',g:'isaac',who:'The Forgotten',name:"The Forgotten's Bone-In Chicken Traybake",kcal:890,pro:55,time:'45 min',note:'mostly oven',eff:1,
+ hook:'The Forgotten fights with his own bone. You just need two bone-in chicken thighs and a tray.',
+ ing:['2 bone-in, skin-on chicken thighs','250 g baby potatoes, halved','1.5 tbsp olive oil','1 tsp paprika','1 tsp garlic granules','Salt and pepper'],
+ steps:['Heat the oven to 200°C (180°C fan).','On a tray, toss the potatoes and chicken with the oil, paprika, garlic, salt and pepper. Lay the chicken skin-side up.','Roast for 40 minutes until the skin is crisp and there is no pink near the bone.','Rest for 5 minutes, then eat.'],
+ tip:'Only 5 minutes of actual work. Add frozen veg to the tray for the last 15 minutes.'},
+{id:'chocshake',g:'league',who:'Gragas',name:"Gragas's Body Slam Chocolate Shake",kcal:885,pro:24,time:'5 min',eff:1,
+ hook:'Gragas built that belly one barrel at a time. Start yours with this thick chocolate shake.',
+ ing:['400 ml whole milk','2 scoops vanilla ice cream (about 100 g)','2 tbsp chocolate hazelnut spread','1 banana','30 g rolled oats'],
+ steps:['Put everything in a blender, milk first.','Blend for about 45 seconds until thick and smooth.','Drink it between meals.'],
+ tip:'Add a scoop of chocolate protein powder for +120 kcal and +24 g protein.'},
+{id:'hash',g:'league',who:'Braum',name:"Braum's Freljord Hash Brown Skillet",kcal:910,pro:36,time:'15 min',eff:2,
+ hook:"Braum's big heart needs a big breakfast. Stand behind this skillet and nothing gets through.",
+ ing:['200 g frozen hash browns','1 tbsp oil','3 rashers bacon','2 eggs','40 g grated cheddar'],
+ steps:['Fry the hash browns in the oil on medium-high for 8 to 10 minutes, turning, until golden.','Push them to one side and fry the bacon for 4 minutes.','Make two gaps, crack in the eggs, and cover the pan for 2 to 3 minutes until the whites are set.','Scatter over the cheese and cover for 30 seconds to melt.'],
+ tip:'Ketchup or brown sauce on top adds flavour and a few extra calories.'},
+{id:'caesar',g:'league',who:'Garen',name:"Garen's Decisive Strike Caesar Wrap",kcal:840,pro:60,time:'5 min',eff:1,
+ hook:"No stove, no fuss, straight to the point. Exactly Garen's kind of meal.",
+ ing:['1 large tortilla wrap','150 g cooked chicken pieces','2 tbsp Caesar dressing','30 g grated Parmesan','20 g croutons','A handful of lettuce'],
+ steps:['Lay the tortilla flat and spread the dressing over the middle.','Add the lettuce, chicken, Parmesan and croutons.','Fold in the sides and roll it up tight.','Cut it in half and eat.'],
+ tip:'Toast it in a dry pan for 1 minute per side for a warm, crispy wrap.'},
+{id:'fries',g:'league',who:'Jinx',name:"Jinx's Super Mega Death Fries",kcal:840,pro:29,time:'20 min',eff:1,
+ hook:"Jinx doesn't do subtle. Neither do these fries, loaded with cheese, bacon and spicy mayo.",
+ ing:['250 g frozen oven chips','3 rashers bacon','40 g grated cheddar','1 tbsp mayonnaise','1 tsp sriracha','2 tbsp sour cream','1 spring onion'],
+ steps:['Cook the chips following the pack (usually about 20 minutes in the oven or 15 in an air fryer).','Meanwhile, fry the bacon until crispy and chop it. Mix the mayo with the sriracha.','Pile the cheese and bacon on the chips and put them back in for 2 minutes to melt.','Finish with spicy mayo, sour cream and sliced spring onion.'],
+ tip:'An air fryer makes the chips crispier and faster.'},
+{id:'ramen',g:'league',who:'Yasuo',name:"Yasuo's Last Breath Ramen",kcal:820,pro:49,time:'10 min',eff:1,
+ hook:'Yasuo wanders Ionia with nothing but a sword. This turns his instant noodles into a real meal.',
+ ing:['1 pack instant ramen','2 eggs','100 g cooked chicken pieces','1 tbsp peanut butter','1 tsp sesame oil','1 spring onion'],
+ steps:['Boil the eggs for 6½ minutes, cool them in cold water and peel.','Cook the noodles following the pack with half the flavour sachet. Add the chicken for the last minute to heat it.','Stir the peanut butter and sesame oil into the broth until creamy.','Top with the halved eggs and sliced spring onion.'],
+ tip:'Peanut butter in the broth adds about 95 kcal and makes it creamy.'},
+{id:'katsu',g:'street-fighter',who:'Ryu',name:"Ryu's Road Warrior Katsu Curry",kcal:1010,pro:37,time:'20 min',eff:1,
+ hook:'Ryu travels the world looking for his next fight. This is the easy curry he eats in between.',
+ ing:['2 frozen breaded chicken fillets','250 g pouch of cooked rice','150 g ready-made katsu curry sauce'],
+ steps:['Cook the chicken in the oven or air fryer following the pack (about 18 to 20 minutes) until piping hot.','Heat the curry sauce in a pan or the microwave for 2 minutes.','Heat the rice.','Slice the chicken, put it next to the rice and pour over the sauce.'],
+ tip:'Add a fried egg on top for +90 kcal and +6 g protein.'},
+{id:'dumplings',g:'street-fighter',who:'Chun-Li',name:"Chun-Li's Lightning Legs Dumpling Noodles",kcal:1000,pro:34,time:'12 min',eff:2,
+ hook:'A hundred kicks a second, or ten dumplings in twelve minutes. Chun-Li is fast either way.',
+ ing:['10 frozen dumplings (gyoza)','150 g straight-to-wok egg noodles','1 tbsp oil','2 tbsp soy sauce','1 tbsp honey','1 tsp sesame oil','1 egg'],
+ steps:['Fry the dumplings in the oil on medium. Add a splash of water, cover, and cook for 6 to 8 minutes until the bottoms are crispy and they are hot through.','Push them aside and fry the egg for 2 minutes.','Add the noodles, soy sauce and honey and toss for 2 minutes.','Drizzle with sesame oil and top with the dumplings and egg.'],
+ tip:'Chilli oil on top adds heat and a few more calories.'},
+{id:'burger',g:'street-fighter',who:'Guile',name:"Guile's Sonic Boom Double Cheeseburger",kcal:1100,pro:61,time:'15 min',eff:2,
+ hook:"Guile's hair is tall. This burger is taller: two patties, two cheese slices and bacon.",
+ ing:['1 brioche bun','2 beef burger patties (about 115 g each)','2 cheese slices','2 rashers bacon','1 tbsp mayonnaise','Ketchup','A few lettuce leaves'],
+ steps:['Fry the patties on medium-high for 4 to 5 minutes per side until cooked through. Fry the bacon next to them.','Put a cheese slice on each patty for the last minute and cover the pan to melt it.','Toast the bun cut-side down for 1 minute.','Build it: mayo, lettuce, both patties, bacon, ketchup, top bun.'],
+ tip:'Frozen patties work too. Cook them straight from frozen following the pack.'},
+{id:'stroganoff',g:'street-fighter',who:'Zangief',name:"Zangief's Siberian Bear Stroganoff",kcal:890,pro:50,time:'15 min',eff:2,
+ hook:'Zangief trains by wrestling bears. Recover like him with creamy beef and pasta.',
+ ing:['100 g tagliatelle (dry)','150 g beef strips','15 g butter','100 g mushrooms, sliced','1 tsp paprika','50 g full-fat crème fraîche'],
+ steps:['Boil the pasta for 8 to 10 minutes.','Fry the beef in the butter on high for 2 minutes until browned, then take it out of the pan.','Fry the mushrooms for 3 minutes. Add the paprika, crème fraîche and a splash of pasta water, put the beef back in and simmer for 1 minute.','Toss with the drained pasta.'],
+ tip:'Use beef mince instead of strips if that is what you have.'},
+{id:'chanko',g:'street-fighter',who:'E. Honda',name:"E. Honda's Sumo Chanko Udon Pot",kcal:940,pro:54,time:'15 min',eff:2,
+ hook:"Sumo wrestlers eat chanko nabe to build size. This is E. Honda's one-pot, fifteen-minute version.",
+ ing:['500 ml chicken stock (from a cube)','300 g straight-to-wok udon noodles','120 g cooked chicken pieces','100 g firm tofu, cubed','A big handful of sliced cabbage','1 egg','1 tbsp soy sauce','1 tbsp sesame oil'],
+ steps:['Bring the stock and soy sauce to a simmer.','Add the cabbage, tofu and chicken and simmer for 5 minutes.','Add the udon and cook for 2 to 3 minutes.','Crack in the egg, cover for 2 minutes until just set, then drizzle with sesame oil.'],
+ tip:'Eat it straight from the pot, like a real sumo stable.'}
+];
+const PU=[
+{id:'p-oil',name:'Olive oil drizzle',what:'1 tbsp over rice, pasta or veg',kcal:120,pro:0},
+{id:'p-pb',name:'Peanut butter',what:'2 tbsp on toast, in oats or shakes',kcal:190,pro:8},
+{id:'p-nuts',name:'Handful of nuts',what:'30 g, the easiest snack there is',kcal:180,pro:6},
+{id:'p-cheese',name:'Extra cheese',what:'30 g grated over anything savoury',kcal:120,pro:7},
+{id:'p-milk',name:'Glass of whole milk',what:'250 ml with a meal instead of water',kcal:160,pro:8},
+{id:'p-avo',name:'Half an avocado',what:'On toast, in bowls or wraps',kcal:120,pro:1},
+{id:'p-yog',name:'Full-fat Greek yogurt',what:'150 g with honey as a snack',kcal:145,pro:9},
+{id:'p-gran',name:'Granola',what:'50 g on yogurt or straight from the bag',kcal:220,pro:5}
+];
+const ALL={};R.forEach(r=>ALL[r.id]=r);PU.forEach(p=>ALL[p.id]=p);
+const SAMPLE=['oats','toastie','chicken','p-nuts'];
+
+/* hub */
+const avg=Math.round(R.reduce((a,r)=>a+r.kcal,0)/R.length/10)*10;
+document.getElementById('kpis').innerHTML=`<span><b>${R.length}</b>recipes</span><span><b>~${avg}</b>kcal per meal on average</span><span><b>${new Set(R.map(r=>r.who)).size}</b>characters</span>`;
+document.getElementById('t-isaac').innerHTML=food('mac');
+document.getElementById('t-league').innerHTML=food('oats');
+document.getElementById('t-sf').innerHTML=food('chicken');
+
+/* effort icons */
+const EF={isaac:'<path d="M10 17 L2.5 9.5 A4.6 4.6 0 0 1 10 4 A4.6 4.6 0 0 1 17.5 9.5Z"/>',league:'<path d="M10 1 L18 9 L10 17 L2 9Z"/>','street-fighter':'<path d="M12 0 L3 10 H9 L7 18 L17 7 H11Z"/>'};
+const effort=(g,n)=>[1,2,3].map(i=>`<svg viewBox="0 0 20 18" aria-hidden="true" fill="${i<=n?'var(--acc)':'var(--off)'}">${EF[g]}</svg>`).join('');
+
+/* cards */
+['isaac','league','street-fighter'].forEach(g=>{
+  const list=R.filter(r=>r.g===g);
+  document.getElementById('g-'+g).innerHTML=list.map(r=>`<article class="card" id="r-${r.id}" data-who="${r.who}">
+  <div class="pic">${food(r.id)}${g==='street-fighter'?`<p class="champ">${r.who}</p>`:''}</div>
+  <div class="cb">
+    ${g!=='street-fighter'?`<p class="champ">${r.who}</p>`:''}
+    <h3>${r.name}</h3>
+    <p class="hook">${r.hook}</p>
+    <div class="stats"><div><b>${r.kcal}</b><span>kcal</span></div><div><b>${r.pro} g</b><span>protein</span></div><div><b>${r.time}</b><span>${r.note||'to make'}</span></div></div>
+    <div class="effort">Effort ${effort(g,r.eff)}</div>
+    <div><h4>Ingredients (1 serving)</h4><ul>${r.ing.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+    <div><h4>Steps</h4><ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+    <p class="tip">${r.tip}</p>
+    <button type="button" class="add" data-add="${r.id}">Add to today's build</button>
+  </div></article>`).join('');
+  const who=[...new Set(list.map(r=>r.who))];
+  document.getElementById('ro-'+g).innerHTML=who.map(w=>{const r=list.find(x=>x.who===w);return `<a href="#r-${r.id}" data-jump="r-${r.id}">${w}</a>`}).join('');
+});
+
+/* Isaac art: top-down item room */
+let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const heartP=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M10 17 L2.5 9.5 A4.6 4.6 0 0 1 10 4 A4.6 4.6 0 0 1 17.5 9.5Z" fill="#d42a1f" stroke="#120b08" stroke-width="2.2"/>`;
+let a=`<svg viewBox="0 0 1000 420" aria-hidden="true"><defs><radialGradient id="fl" cx=".5" cy=".55" r=".65"><stop offset="0" stop-color="#8a6d55"/><stop offset="1" stop-color="#4d3a2c"/></radialGradient></defs>
+<rect width="1000" height="420" fill="#35251c"/>`;
+for(let i=0;i<26;i++){const x=rnd()*1000,y=rnd()<.5?rnd()*50:370+rnd()*50;a+=`<ellipse cx="${x}" cy="${y}" rx="${14+rnd()*18}" ry="${8+rnd()*8}" fill="#2a1c15"/>`}
+a+=`<rect x="70" y="58" width="860" height="304" rx="16" fill="url(#fl)" stroke="#120b08" stroke-width="6"/>`;
+a+=`<path d="M160 120 l30 14 l18 -8 M780 300 l-26 -12 l-10 14 M420 330 l24 -6 M600 100 l20 10 l14 -4" fill="none" stroke="#5a4434" stroke-width="3" stroke-linecap="round"/>`;
+a+=`<path d="M468 62 V36 Q500 6 532 36 V62Z M468 358 V384 Q500 414 532 384 V358Z M74 178 H46 Q14 210 46 242 H74Z M926 178 H954 Q986 210 954 242 H926Z" fill="#140c08" stroke="#8a6a50" stroke-width="6"/>`;
+[[130,108],[150,318],[870,110],[856,314],[230,330]].forEach(([x,y])=>a+=`<ellipse cx="${x}" cy="${y}" rx="24" ry="17" fill="#8a8174" stroke="#120b08" stroke-width="4"/><ellipse cx="${x-6}" cy="${y-5}" rx="9" ry="5" fill="#a9a091"/>`);
+a+=heartP(18,8,1.6)+heartP(50,8,1.6)+heartP(82,8,1.6);
+[['toastie',260,0],['shake',500,.6],['mac',740,1.2]].forEach(([id,x,d])=>{
+  a+=`<ellipse cx="${x}" cy="262" rx="36" ry="8" fill="#0006"/><rect x="${x-46}" y="270" width="92" height="44" rx="4" fill="#8d8478" stroke="#120b08" stroke-width="4"/><rect x="${x-46}" y="262" width="92" height="16" rx="4" fill="#b0a89b" stroke="#120b08" stroke-width="4"/>`;
+  a+=`<g class="bob" style="animation-delay:-${d}s"><g transform="translate(${x-66} 150) scale(1.1)">${FOOD[id]}</g></g>`});
+a+=`</svg>`;
+document.getElementById('art-isaac').innerHTML=a;
+document.getElementById('art-isaac').style.setProperty('--fo','#120b08');
+
+/* League art: item shop with hex slots */
+seed=9;
+let l=`<svg viewBox="0 0 1000 400" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1f3c"/><stop offset="1" stop-color="#010a13"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#0ac8b9" stop-opacity=".45"/><stop offset="1" stop-color="#0ac8b9" stop-opacity="0"/></radialGradient><mask id="moon"><rect width="1000" height="400" fill="#fff"/><circle cx="890" cy="62" r="44" fill="#000"/></mask></defs>
+<rect width="1000" height="400" fill="url(#sky)"/>`;
+for(let i=0;i<60;i++)l+=`<circle cx="${rnd()*1000}" cy="${rnd()*240}" r="${.8+rnd()*1.6}" fill="#f0e6d2" opacity="${.3+rnd()*.6}"/>`;
+l+=`<circle cx="868" cy="78" r="46" fill="#e8eef7" mask="url(#moon)"/>`;
+const hex=(cx,cy,r)=>Array.from({length:6},(_,i)=>{const t=Math.PI/180*(60*i-90);return `${(cx+r*Math.cos(t)).toFixed(1)},${(cy+r*Math.sin(t)).toFixed(1)}`}).join(' ');
+[['rice',200],['burrito',500],['oats',800]].forEach(([id,x],i)=>{const r=ALL[id];
+  l+=`<circle cx="${x}" cy="190" r="140" fill="url(#glow)"/><polygon points="${hex(x,190,100)}" fill="#0a1428" stroke="#c8aa6e" stroke-width="5"/><polygon points="${hex(x,190,86)}" fill="none" stroke="#0ac8b9" stroke-opacity=".7" stroke-width="2"/>`;
+  l+=`<g class="bob" style="animation-delay:-${i*.7}s"><g transform="translate(${x-72} 130) scale(1.2)">${FOOD[id]}</g></g>`;
+  l+=`<text x="${x}" y="334" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="34" fill="#f0e6d2">${r.who}</text><circle cx="${x-58}" cy="362" r="10" fill="#e8b84a" stroke="#785a28" stroke-width="3"/><text x="${x-40}" y="372" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="30" fill="#e8cf95">${r.kcal} kcal</text>`});
+l+=`</svg>`;
+document.getElementById('art-league').innerHTML=l;
+document.getElementById('art-league').style.setProperty('--fo','#1a120d');
+
+/* SF art: versus screen */
+const sf=document.getElementById('art-sf');
+sf.innerHTML=`<svg viewBox="0 0 1000 400" aria-hidden="true"><defs><pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#000" opacity=".18"/></pattern></defs>
+<polygon points="0,0 580,0 420,400 0,400" fill="#ff6a00"/><polygon points="580,0 1000,0 1000,400 420,400" fill="#1f6feb"/><rect width="1000" height="400" fill="url(#ht)"/>
+<path d="M40 160 H260 M20 220 H200 M60 300 H240 M760 150 H980 M800 240 H960 M740 320 H940" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+<polygon points="580,0 596,0 436,400 420,400" fill="#111"/>
+<rect x="28" y="22" width="390" height="28" fill="#ffd23f" stroke="#111" stroke-width="6"/><rect x="582" y="22" width="390" height="28" fill="#ffd23f" stroke="#111" stroke-width="6"/>
+<rect x="458" y="10" width="84" height="58" fill="#111"/><text x="500" y="58" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="50" fill="#fff">20</text>
+<text x="30" y="92" font-family="Bebas Neue,sans-serif" font-size="40" fill="#fff" stroke="#111" stroke-width="6" paint-order="stroke">KEN</text>
+<text x="970" y="92" text-anchor="end" font-family="Bebas Neue,sans-serif" font-size="40" fill="#fff" stroke="#111" stroke-width="6" paint-order="stroke">CAMMY</text>
+<g class="bob"><g transform="translate(90 120) scale(2.2)">${FOOD.chicken}</g></g>
+<g class="bob" style="animation-delay:-1.3s"><g transform="translate(650 120) scale(2.2)">${FOOD.beans}</g></g>
+<text x="508" y="300" text-anchor="middle" transform="skewX(-10)" transform-origin="508 300" font-family="Bebas Neue,sans-serif" font-size="170" fill="#ffd23f" stroke="#111" stroke-width="10" paint-order="stroke">VS</text>
+</svg>`;
+
+/* router */
+const views=[...document.querySelectorAll('.view')];
+const GAMES=['isaac','league','street-fighter'];
+function route(){
+  const h=location.hash.slice(1);
+  let v=GAMES.includes(h)?h:'home';
+  if(h.startsWith('r-')&&ALL[h.slice(2)])v=ALL[h.slice(2)].g;
+  document.body.dataset.v=v;
+  views.forEach(s=>s.hidden=s.dataset.v!==v);
+  document.querySelectorAll('[data-nav]').forEach(n=>{const on=n.dataset.nav===(h==='build'?'build':v);if(on)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
+  const tgt=document.getElementById(h);
+  if(tgt&&!tgt.classList.contains('view'))tgt.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* build */
+let build=SAMPLE.slice(),target=3000;
+try{const s=JSON.parse(localStorage.getItem('bulkarcade2')||'null');if(s&&Array.isArray(s.b)){build=s.b.filter(id=>ALL[id]);target=+s.t||3000}}catch(e){}
+const tIn=document.getElementById('target');tIn.value=target;
+const save=()=>{try{localStorage.setItem('bulkarcade2',JSON.stringify({b:build,t:target}))}catch(e){}};
+const fmt=n=>n.toLocaleString('en-GB');
+function render(){
+  document.getElementById('blist').innerHTML=build.map((id,i)=>{const it=ALL[id];const ic=FOOD[id]?food(id):`<svg viewBox="0 0 20 18" aria-hidden="true" fill="#7ed957"><path d="M10 1 L18 9 L10 17 L2 9Z"/></svg>`;return `<li>${ic}<span>${it.name}${it.who?'':'<span class="who-s">Power-up</span>'}</span><span class="k">${it.kcal} kcal</span><button type="button" class="x" data-rm="${i}" aria-label="Remove ${it.name}">✕</button></li>`}).join('');
+  document.getElementById('empty').hidden=build.length>0;
+  const tk=build.reduce((s,id)=>s+ALL[id].kcal,0),tp=build.reduce((s,id)=>s+ALL[id].pro,0);
+  document.getElementById('tk').textContent=fmt(tk);document.getElementById('tp').textContent=tp;
+  const pct=target>0?Math.min(100,Math.round(tk/target*100)):0;
+  document.getElementById('bar').style.width=pct+'%';
+  const xp=document.getElementById('xp');xp.setAttribute('aria-valuenow',pct);xp.classList.toggle('over',tk>target+300);
+  const d=target-tk;
+  document.getElementById('msg').textContent=!build.length?'Add something to start your build.':d>0?`${fmt(d)} kcal to go. ${d<=250?'One power-up will get you there.':d<=600?'Add a power-up or two, or a shake.':'Add another meal.'}`:d>=-300?'Target reached. Nice level-up.':`${fmt(-d)} kcal over target. Fine now and then, or drop something.`;
+  save();
+}
+const toast=document.getElementById('toast');let tt;
+document.addEventListener('click',e=>{
+  const ad=e.target.closest('[data-add]');
+  if(ad){const it=ALL[ad.dataset.add];build.push(it.id);render();toast.innerHTML=`<span>Added ${it.name} to today's build</span><a href="#build">View build</a>`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200);return}
+  const rm=e.target.closest('[data-rm]');
+  if(rm){build.splice(+rm.dataset.rm,1);render();return}
+  const j=e.target.closest('[data-jump]');
+  if(j){e.preventDefault();document.getElementById(j.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+});
+document.getElementById('pups').innerHTML=PU.map(p=>`<div class="pup"><b>${p.name}</b><span class="kc">+${p.kcal}</span><p>${p.what}</p><button type="button" class="x" data-add="${p.id}" aria-label="Add ${p.name} to today's build">+</button></div>`).join('');
+document.getElementById('sample').addEventListener('click',()=>{build=SAMPLE.slice();render()});
+document.getElementById('clear').addEventListener('click',()=>{build=[];render()});
+tIn.addEventListener('input',()=>{const v=+tIn.value;if(v>=500&&v<=8000){target=v;render()}});
+render();route();
+}
+</script>
+</body>
+</html>
