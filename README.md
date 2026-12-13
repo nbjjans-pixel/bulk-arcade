@@ -6,7 +6,7 @@ It's a single static page (`index.html`) with no build step and no dependencies 
 
 ## Pages
 
-- **Home**: pick a game, plan your day with **Today's build** (a calorie and protein tracker), browse power-ups and bulking tips
+- **Home**: pick a game, plan your day with **Today's build** (a calorie and protein tracker with a rough target calculator), upgrade a plain chicken-and-rice plate in **Ornn's Plate Forge**, browse power-ups and bulking tips
 - **#isaac**: Isaac's Basement Kitchen, 11 recipes (Isaac, Magdalene, Cain, Judas, Azazel, The Forgotten, Samson, Keeper, Eden)
 - **#league**: The Champion's Item Shop, 11 recipes (Lee Sin, Sylas, Aphelios, Gragas, Braum, Garen, Jinx, Yasuo, Tahm Kench, Darius, Ornn)
 - **#street-fighter**: World Warrior Kitchen, 12 recipes (Ken, Cammy, Ryu, Chun-Li, Guile, Zangief, E. Honda, Akuma, Dhalsim, M. Bison)
@@ -17,7 +17,7 @@ It's a single static page (`index.html`) with no build step and no dependencies 
 
 Recipe and character counts on the page are worked out from the `R` array, so adding a recipe there is all it takes.
 
-Each game page has its own visual style. Every food illustration is an original inline SVG.
+Each game page has its own visual style, and its roster shows an original game-style badge for every character. Every food illustration is an original inline SVG.
 
 ## Run it
 

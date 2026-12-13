@@ -292,6 +292,30 @@ body[data-v=training] .roster a{background:var(--card)}
 .ccard.fresh{animation:fresh 1.2s ease-out 2}
 @keyframes fresh{0%{transform:scale(1)}30%{transform:scale(1.05);box-shadow:0 0 28px var(--rc)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.ccard.fresh{animation:none}}
+/* forge + calculator */
+.forge{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.fpic{background:radial-gradient(circle at 50% 62%,#3a2a20,#241a14 70%)}
+.fpic svg{display:block;width:100%;height:auto}
+.grade{display:flex;gap:14px;align-items:center;margin-top:12px}
+.gl{flex:none;width:56px;height:56px;display:grid;place-items:center;font:800 32px Rubik,sans-serif;border:3px solid var(--gc);color:var(--gc);background:#0006}
+.gD{--gc:#b9ad9c}.gC{--gc:#7ed957}.gB{--gc:#4f9bff}.gA{--gc:#c08cff}.gS{--gc:#f2c230;box-shadow:0 0 16px #f2c23066}
+.grade b{display:block;font:800 20px Rubik,sans-serif}
+.grade small{color:var(--mut);font-size:14px}
+.fstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.fstats b{display:block;font:800 30px/1.1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.fstats span{color:var(--mut);font-size:14px}
+.fups{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.fup{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:8px 12px;cursor:pointer;font:inherit;min-height:44px}
+.fup:hover{border-color:var(--mut)}
+.fup small{display:block;color:var(--mut);font-size:13px}
+.fup .kc{font:800 18px Rubik,sans-serif;color:var(--acc);white-space:nowrap}
+.fup[aria-pressed=true]{border-color:var(--acc);background:#7ed95714}
+.fup[aria-pressed=true] b::before{content:"✓ ";color:var(--acc)}
+.calc{margin-top:16px;border-top:2px dashed var(--line);padding-top:12px}
+.calc summary{cursor:pointer;font-weight:600;padding:8px 0}
+.calc a{color:var(--acc)}
+#cres p{margin-bottom:10px}
+.lform select{font:500 15px Rubik,sans-serif;min-height:44px;padding:0 8px;background:var(--bg);color:var(--ink);border:2px solid var(--line);max-width:100%}
 .tmode{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:center;padding:18px 22px;background:#0e1116;border:2px solid #7ed957;color:#eef2f5;text-decoration:none;font-size:17px;box-shadow:6px 6px 0 #000;transition:transform .15s}
 .tmode:hover{transform:translateY(-3px)}
 .tmode b{color:#7ed957;margin-right:8px}
@@ -304,7 +328,7 @@ footer .wrap{display:grid;gap:8px}
 #toast.on{transform:translate(-50%,0)}
 #toast a{color:#7ed957;font-weight:700;white-space:nowrap}
 @media(max-width:980px){body[data-v=street-fighter] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pups,.tips{grid-template-columns:repeat(2,minmax(0,1fr))}.ghead{grid-template-columns:minmax(0,1fr)}.roster{justify-content:flex-start}}
-@media(max-width:980px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.rankbox{justify-content:flex-start}.ladders,.tips.t3{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.forge{grid-template-columns:minmax(0,1fr)}.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.rankbox{justify-content:flex-start}.ladders,.tips.t3{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.detail{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.grid,.tiles,body[data-v=street-fighter] .grid{grid-template-columns:minmax(0,1fr)}.buildgrid{grid-template-columns:minmax(0,1fr)}.gt{min-height:0}.roster{display:none}nav{gap:0 14px}}
 @media(max-width:480px){.pups,.tips{grid-template-columns:minmax(0,1fr)}.cb{padding:16px}body[data-v=isaac] .card{transform:none!important}}
@@ -362,12 +386,42 @@ footer .wrap{display:grid;gap:8px}
           <div class="xp" id="xp" role="progressbar" aria-label="Calories versus target" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
           <p id="msg"></p>
           <div class="pro"><span>Protein in this build</span><b><span id="tp">0</span> g</b></div>
+          <details class="calc" id="calc">
+            <summary>Not sure what target to pick? Work it out</summary>
+            <div class="lform">
+              <label>Weight (kg)<input id="cw" type="number" inputmode="decimal" step="0.1" min="30" max="250"></label>
+              <label>Height (cm)<input id="ch" type="number" inputmode="numeric" min="120" max="230"></label>
+              <label>Age<input id="ca" type="number" inputmode="numeric" min="13" max="90"></label>
+              <label>Body<select id="cs"><option value="5">Male</option><option value="-161">Female</option></select></label>
+              <label>Activity<select id="cact"><option value="1.375">Training 1 to 3 times a week</option><option value="1.55" selected>Training 3 to 5 times a week</option><option value="1.725">Physical job or sport every day</option></select></label>
+              <button type="button" class="btn pri" id="cgo">Calculate</button>
+            </div>
+            <div id="cres" role="status"></div>
+          </details>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="powerups">
+  <section class="band" id="forge">
+    <div class="wrap">
+      <h2>Ornn's Plate Forge</h2>
+      <p class="lead">Ornn turns plain gear into masterwork. Start with the plainest bulking plate there is, chicken breast on white rice with a dusting of paprika, and buy upgrades until it's worth eating.</p>
+      <div class="forge">
+        <div class="panel fpic">
+          <svg viewBox="0 0 240 160" id="fsvg" role="img" aria-label="The plate with your chosen upgrades"></svg>
+          <div class="grade" id="fgrade"></div>
+        </div>
+        <div class="panel">
+          <div class="fstats"><div><b id="fk">0</b><span>kcal</span></div><div><b id="fp">0</b><span>g protein</span></div><div><b id="fc">0</b><span>upgrades</span></div></div>
+          <ul class="fups" id="fups"></ul>
+          <div class="row"><button type="button" class="btn pri" id="fadd">Add to today's build</button><button type="button" class="btn" id="fmax">Max it out</button><button type="button" class="btn" id="fclr">Back to base</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="powerups">
     <div class="wrap">
       <h2>Power-ups</h2>
       <p class="lead">Quick add-ons that pile calories onto any meal without making the plate bigger.</p>
@@ -375,7 +429,7 @@ footer .wrap{display:grid;gap:8px}
     </div>
   </section>
 
-  <section class="band alt">
+  <section class="band">
     <div class="wrap">
       <h2>How to bulk without the grind</h2>
       <div class="tips">
@@ -856,8 +910,6 @@ const effort=(g,n)=>[1,2,3].map(i=>`<svg viewBox="0 0 20 18" aria-hidden="true" 
     <p class="tip">${r.tip}</p>
     <button type="button" class="add" data-add="${r.id}">Add to today's build</button>
   </div></article>`).join('');
-  const who=[...new Set(list.map(r=>r.who))];
-  document.getElementById('ro-'+g).innerHTML=who.map(w=>{const r=list.find(x=>x.who===w);return `<a href="#r-${r.id}" data-jump="r-${r.id}">${food(r.id)}${w}</a>`}).join('');
 });
 
 /* Isaac art: top-down item room */
@@ -1150,6 +1202,57 @@ document.getElementById('pexp').addEventListener('click',()=>{const a=document.c
 document.getElementById('pimp').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||o.app!=='bulk-arcade')throw 0;if(!confirm('Replace the progress on this device with this backup?'))return;P=cleanP(o.progress);if(o.training)TR.forEach(l=>{const v=+o.training[l.id];if(Number.isInteger(v)&&v>=0&&v<l.steps.length){tcur[l.id]=v;tsel[l.id]=v}});document.getElementById('goal').value=P.goal??'';psave();renderTraining();renderProgress();pop('<span>Backup loaded.</span>')}).catch(()=>pop('<span>That file is not a Bulk Arcade backup.</span>'))});
 document.getElementById('preset').addEventListener('click',()=>{if(!confirm('Delete all weigh-ins, push-up tests, measurements and your goal on this device? This cannot be undone. Training levels stay.'))return;P=cleanP(null);document.getElementById('goal').value='';logged()});
 
+/* Ornn's Plate Forge: plain chicken & rice, plus upgrades */
+const FUP=[
+{id:'butter',n:'Butter & stock rice',d:'Cook the rice with 15 g butter and a stock cube',k:110,p:0},
+{id:'thigh',n:'Golden chicken thighs',d:'Thighs instead of breast, browned in 1 tbsp oil',k:190,p:-4},
+{id:'glaze',n:'Honey-soy glaze',d:'1 tbsp honey and 2 tbsp soy sauce, tossed in the pan',k:80,p:1},
+{id:'mayo',n:'Sriracha mayo',d:'2 tbsp mayonnaise with 1 tsp sriracha on top',k:190,p:0},
+{id:'eggs',n:'Two fried eggs',d:'Fried in the same pan for 2 minutes',k:180,p:12},
+{id:'avo',n:'Half an avocado',d:'Sliced on the side',k:120,p:1},
+{id:'milk',n:'Glass of whole milk',d:'250 ml instead of water',k:160,p:8}];
+const fon=new Set();
+const fstat=set=>{let k=780,p=66;FUP.forEach(u=>{if(set.has(u.id)){k+=u.k;p+=u.p}});return{k,p}};
+const fgr=k=>k>=1500?'S':k>=1300?'A':k>=1100?'B':k>=900?'C':'D';
+const GTXT={D:'Base stats. It feeds you, but it is not a build.',C:'Getting somewhere. Keep buying.',B:'A solid bulking plate.',A:'Masterwork quality.',S:'Legendary. Ornn approves.'};
+FOOD.forge=`<g class="o"><ellipse cx="60" cy="74" rx="54" ry="20" fill="#f4f1ea"/><path d="M22 74 Q28 38 60 36 Q92 38 98 74 Q60 84 22 74Z" fill="#f6e2a4"/>${[[40,58,-8],[58,50,6],[76,58,-4],[50,68,4],[70,68,8]].map(([x,y,r])=>`<rect x="${x-8}" y="${y-6}" width="16" height="12" rx="4" fill="#c9662b" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>`+dots([[46,56],[62,66],[74,54]],'#d9482b',1.6);
+function forgeItem(id){const m=/^forge-([01]{7})$/.exec(id);if(!m)return null;const set=new Set(FUP.filter((u,i)=>m[1][i]==='1').map(u=>u.id)),{k,p}=fstat(set);ALL[id]={id,who:'Ornn',name:`Ornn's Forged Chicken & Rice (${fgr(k)} tier)`,kcal:k,pro:p};FOOD[id]=FOOD.forge;return ALL[id]}
+{
+  const S='stroke="#1a120d" stroke-width="3" stroke-linejoin="round"';
+  const CHP=[[64,86,-8],[88,76,6],[114,74,-4],[138,84,10],[76,100,4],[104,96,-6],[130,102,8]];
+  document.getElementById('fsvg').innerHTML=`
+  <g id="f-milk"><path d="M196 40 H230 L225 124 H201Z" fill="#dfe9f2"/><path d="M198 58 H228 L225 124 H201Z" fill="#fffdf7"/><path d="M196 40 H230 L225 124 H201Z" fill="none" ${S}/><path d="M205 66 L207 116" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+  <ellipse cx="100" cy="116" rx="94" ry="36" fill="#f4f1ea" ${S}/><ellipse cx="100" cy="114" rx="76" ry="26" fill="#e9e3d6"/>
+  <g id="f-avo">${[[24,110,-30],[38,120,-10],[54,126,10]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="8" ry="15" fill="#7cb342" ${S}/><ellipse cx="${x}" cy="${y+2}" rx="5" ry="10" fill="#e3ec9a"/></g>`).join('')}</g>
+  <path id="f-rice" d="M46 116 Q50 58 100 54 Q150 58 156 116 Q100 128 46 116Z" ${S}/>
+  ${[[60,104],[70,90],[142,106],[120,114],[90,114],[148,96],[56,112],[100,64],[128,68],[72,70],[84,62],[112,62]].map(([x,y])=>`<path d="M${x} ${y} l6 -2" stroke="#cfc6b2" stroke-width="2" stroke-linecap="round"/>`).join('')}
+  ${CHP.map(([x,y,r],i)=>`<path class="f-ch" d="M${x-12} ${y-3} Q${x-11} ${y-9} ${x-3} ${y-9+i%3} Q${x+8} ${y-10} ${x+11} ${y-4} Q${x+13} ${y+4} ${x+7} ${y+8} Q${x-2} ${y+10-i%2*2} ${x-9} ${y+7} Q${x-14} ${y+3} ${x-12} ${y-3}Z" transform="rotate(${r} ${x} ${y})" ${S}/>`).join('')}
+  ${(()=>{let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;return CHP.flatMap(([x,y])=>Array.from({length:9},()=>`<circle cx="${(x-9+rn()*18).toFixed(1)}" cy="${(y-7+rn()*12).toFixed(1)}" r="${(0.6+rn()*0.6).toFixed(2)}" fill="#c8452a" opacity="${(0.55+rn()*0.4).toFixed(2)}"/>`)).join('')})()}
+  <g id="f-glaze"><path d="M54 84 q14 -10 28 -2 t28 -6 t28 2 t22 6" fill="none" stroke="#7a3b10" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M66 100 q14 -6 28 0 t28 0 t24 2" fill="none" stroke="#7a3b10" stroke-width="4" stroke-linecap="round" opacity=".85"/></g>
+  <g id="f-mayo"><path d="M58 92 l7 -7 l7 7 l7 -7 l7 7 l7 -7 l7 7 l7 -7 l7 7 l7 -7 l7 7 l7 -7 l7 7" fill="none" stroke="#f08a5d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="f-eggs">${[[86,64],[116,62]].map(([x,y])=>`<path d="M${x-16} ${y} Q${x-16} ${y-12} ${x-2} ${y-11} Q${x+16} ${y-12} ${x+15} ${y+1} Q${x+14} ${y+11} ${x} ${y+10} Q${x-16} ${y+10} ${x-16} ${y}Z" fill="#fffdf7" ${S}/><circle cx="${x}" cy="${y}" r="6" fill="#f7b500" ${S}/>`).join('')}</g>`;
+  document.getElementById('fups').innerHTML=FUP.map(u=>`<li><button type="button" class="fup" data-fup="${u.id}" aria-pressed="false"><span><b>${u.n}</b><small>${u.d}</small></span><span class="kc">+${u.k}</span></button></li>`).join('');
+}
+function renderForge(){
+  const{k,p}=fstat(fon),g=fgr(k);
+  document.getElementById('fk').textContent=k.toLocaleString('en-GB');
+  document.getElementById('fp').textContent=p;
+  document.getElementById('fc').textContent=`${fon.size}/${FUP.length}`;
+  document.querySelectorAll('[data-fup]').forEach(b=>b.setAttribute('aria-pressed',fon.has(b.dataset.fup)));
+  ['milk','avo','glaze','mayo','eggs'].forEach(id=>document.getElementById('f-'+id).style.display=fon.has(id)?'':'none');
+  document.getElementById('f-rice').setAttribute('fill',fon.has('butter')?'#f6e2a4':'#f7f3ea');
+  document.querySelectorAll('.f-ch').forEach(r=>r.setAttribute('fill',fon.has('thigh')?'#c9662b':'#efe2d6'));
+  document.getElementById('fgrade').innerHTML=`<span class="gl g${g}">${g}</span><span><b>${g} tier</b><small>${GTXT[g]}</small></span>`;
+}
+document.getElementById('fups').addEventListener('click',e=>{const b=e.target.closest('[data-fup]');if(!b)return;const id=b.dataset.fup;if(fon.has(id))fon.delete(id);else fon.add(id);renderForge()});
+document.getElementById('fmax').addEventListener('click',()=>{FUP.forEach(u=>fon.add(u.id));renderForge()});
+document.getElementById('fclr').addEventListener('click',()=>{fon.clear();renderForge()});
+document.getElementById('fadd').addEventListener('click',()=>{const it=forgeItem('forge-'+FUP.map(u=>fon.has(u.id)?1:0).join(''));build.push(it.id);render();pop(`<span>Added ${it.name} to today's build</span><a href="#build">View build</a>`)});
+
+/* character badges in the game rosters (own badges, no official art) */
+const CCOL={Isaac:'#b8261d',Magdalene:'#d9577a',Cain:'#4a6fd6',Judas:'#2a1a12',Azazel:'#2a1a12','The Forgotten':'#5e574d',Samson:'#b8261d',Keeper:'#2f8f6f',Eden:'#6a5acd','Lee Sin':'#e0782a',Sylas:'#6a5acd',Aphelios:'#7b98ff',Gragas:'#c97a35',Braum:'#6aa8e0',Garen:'#3a6fd6',Jinx:'#e0408a',Yasuo:'#3a8ab8','Tahm Kench':'#3a8a5a',Darius:'#c1121f',Ornn:'#d9772a',Ken:'#ff6a00',Cammy:'#1f6feb',Ryu:'#c1121f','Chun-Li':'#1a9a9a',Guile:'#3a7d44',Zangief:'#b8261d','E. Honda':'#6a3fc0',Akuma:'#5a0e0e',Dhalsim:'#e08a00','M. Bison':'#b23a8a'};
+['isaac','league','street-fighter'].forEach(g=>{const list=R.filter(r=>r.g===g);document.getElementById('ro-'+g).innerHTML=[...new Set(list.map(r=>r.who))].map(w=>{const r=list.find(x=>x.who===w);return `<a href="#r-${r.id}" data-jump="r-${r.id}">${emblem({name:w,c:CCOL[w]||'#7d838c'})}${w}</a>`}).join('')});
+
 /* router */
 const views=[...document.querySelectorAll('.view')];
 const GAMES=['isaac','league','street-fighter'];
@@ -1169,7 +1272,7 @@ addEventListener('hashchange',route);
 
 /* build */
 let build=SAMPLE.slice(),target=3000;
-try{const s=JSON.parse(localStorage.getItem('bulkarcade2')||'null');if(s&&Array.isArray(s.b)){build=s.b.filter(id=>ALL[id]);target=+s.t||3000}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('bulkarcade2')||'null');if(s&&Array.isArray(s.b)){build=s.b.filter(id=>ALL[id]||forgeItem(id));target=+s.t||3000}}catch(e){}
 const tIn=document.getElementById('target');tIn.value=target;
 const save=()=>{try{localStorage.setItem('bulkarcade2',JSON.stringify({b:build,t:target}))}catch(e){}};
 const fmt=n=>n.toLocaleString('en-GB');
@@ -1207,7 +1310,17 @@ document.getElementById('pups').innerHTML=PU.map(p=>`<div class="pup"><b>${p.nam
 document.getElementById('sample').addEventListener('click',()=>{build=SAMPLE.slice();render()});
 document.getElementById('clear').addEventListener('click',()=>{build=[];render()});
 tIn.addEventListener('input',()=>{const v=+tIn.value;if(v>=500&&v<=8000){target=v;render()}});
-render();renderTraining();renderProgress();route();
+/* calorie target calculator (Mifflin-St Jeor, rough) */
+const cv=id=>document.getElementById(id);
+cv('calc').addEventListener('toggle',()=>{if(cv('calc').open&&!cv('cw').value&&P.w.length)cv('cw').value=P.w[P.w.length-1].kg});
+cv('cgo').addEventListener('click',()=>{
+  const w=num(cv('cw').value,30,250),h=num(cv('ch').value,120,230),a=num(cv('ca').value,13,90);
+  if(w===null||h===null||a===null){cv('cres').innerHTML='<p class="fl">Fill in your weight, height and age.</p>';return}
+  const keep=Math.round((10*w+6.25*h-5*a+ +cv('cs').value)*+cv('cact').value/50)*50,t=keep+400;
+  cv('cres').innerHTML=`<p>You burn roughly <b>${fmt(keep)} kcal</b> a day. For a lean bulk, aim for about <b>${fmt(t)} kcal</b>: around 400 more.</p><p class="fl">It's an estimate. After two weeks, the eating check on <a href="#progress">Demon Arc</a> tells you if it's right.</p><button type="button" class="btn pri" id="cuse" data-t="${t}">Use ${fmt(t)} kcal as my target</button>`;
+});
+cv('cres').addEventListener('click',e=>{const b=e.target.closest('#cuse');if(!b)return;target=+b.dataset.t;tIn.value=target;render();b.textContent='Target set ✓'});
+render();renderTraining();renderProgress();renderForge();route();
 }
 </script>
 </body>
