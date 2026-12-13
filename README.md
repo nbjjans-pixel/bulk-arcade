@@ -15,6 +15,8 @@ It's a single static page (`index.html`) with no build step and no dependencies 
 
 - **#progress**: Demon Arc, a progress tracker: weigh-ins with a weekly-average chart, a check that says whether you are eating enough (based on the last two weeks), push-up tests every two weeks, monthly measurements, a rank from Iron to Challenger built from consistency points, 14 achievements that stay unlocked once earned, and JSON export/import for backups. Saved under the `localStorage` key `bulkarcade-progress`.
 
+On a first visit an arcade-style intro explains the three parts of the site (Eat, Train, Track). It shows once (`localStorage` key `bulkarcade-intro`) and can be replayed from the footer. Pages rise in when you open them, and the big moments get a banner: reaching your calorie target, a training level-up, a rank-up, an achievement and an S-tier plate. The new character card flips in when you scroll to it. With "reduce motion" turned on in the system settings, all of this is shown without movement.
+
 Recipe and character counts on the page are worked out from the `R` array, so adding a recipe there is all it takes.
 
 Each game page has its own visual style, and its roster shows an original game-style badge for every character. Every food illustration is an original inline SVG.
