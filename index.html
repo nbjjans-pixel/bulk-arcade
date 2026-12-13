@@ -185,8 +185,50 @@ body[data-v=street-fighter] .add{background:#ff6a00;color:#111;font:400 26px "Be
 body[data-v=street-fighter] .card[data-who=Cammy] .add{background:#1f6feb;color:#fff}
 body[data-v=street-fighter] .add:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
 /* training */
-body[data-v=training]{--bg:#0e1116;--ink:#eef2f5;--mut:#a9b4bf;--card:#161b22;--cink:#eef2f5;--cmut:#a9b4bf;--acc:#7ed957;--line:#2b333d;--fo:#0e1116;--sw:3;--df:Rubik;--bf:Rubik;--off:#2b333d;--demon:#ff4a3d}
-body[data-v=training] .alt{background:#0b0e13}
+body[data-v=training],body[data-v=progress]{--bg:#0e1116;--ink:#eef2f5;--mut:#a9b4bf;--card:#161b22;--cink:#eef2f5;--cmut:#a9b4bf;--acc:#7ed957;--line:#2b333d;--fo:#0e1116;--sw:3;--df:Rubik;--bf:Rubik;--off:#2b333d;--demon:#ff4a3d}
+body[data-v=training] .alt,body[data-v=progress] .alt{background:#0b0e13}
+/* progress */
+.ptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.ptile{background:var(--card);border:2px solid var(--line);padding:14px 16px}
+.ptile span,.ptile small{display:block;font-size:13px;color:var(--mut)}
+.ptile b{display:block;font:800 30px/1.15 Rubik,sans-serif;white-space:nowrap}
+.verdict{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:start;padding:14px 16px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--vc,#a9b4bf)}
+.verdict.ok{--vc:#7ed957}.verdict.low{--vc:#f2a33a}.verdict.fast{--vc:#4f9bff}
+.vi{font:800 14px Rubik,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--vc,#a9b4bf);border:2px solid currentColor;padding:2px 8px;white-space:nowrap}
+.verdict a{color:var(--acc)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .empty{padding:60px 0;text-align:center}
+.ctip{position:absolute;pointer-events:none;background:#0b0e13;border:2px solid var(--line);padding:6px 10px;font-size:14px;line-height:1.35;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));z-index:2}
+.lform{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.lform label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.lform input{font:500 16px Rubik,sans-serif;min-height:44px;padding:0 10px;background:var(--bg);color:var(--ink);border:2px solid var(--line);width:8.5em;color-scheme:dark}
+.lform input[type=date]{width:10.5em}
+.panel h2{font-size:clamp(26px,3vw,34px)}
+.plog{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}
+.plog li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:4px 0;border-bottom:2px dashed var(--line);font-variant-numeric:tabular-nums}
+.plog li.nb{grid-template-columns:minmax(0,1fr) auto}
+.plog .pr{color:var(--acc);font-weight:800}
+.plog .tot{font-weight:800;border-bottom:0;padding-top:10px}
+.pbig{margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.mtiles div{border:2px solid var(--line);padding:8px 10px}
+.mtiles span,.mtiles small{display:block;font-size:13px;color:var(--mut)}
+.mtiles b{font:800 22px Rubik,sans-serif}
+.rankbox{display:flex;gap:14px;align-items:center;justify-content:flex-end}
+.rankbox svg{width:76px;height:87px;flex:none}
+.rankbox b{display:block;font:800 30px/1.1 Rubik,sans-serif}
+.rbar{height:12px;background:var(--bg);border:2px solid var(--line);width:200px;max-width:100%;margin-top:6px;position:relative}
+.rbar i{position:absolute;inset:0 auto 0 0;background:var(--acc)}
+.ranks{display:flex;flex-wrap:wrap;gap:8px}
+.ranks span{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:2px solid var(--line);font-size:14px;color:var(--mut)}
+.ranks span.on{border-color:var(--acc);color:var(--ink);font-weight:700}
+.ranks svg{width:26px;height:30px}
+.mt{margin-top:40px}.mt-s{margin-top:14px}
+.filebtn{display:inline-flex;align-items:center;position:relative}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.filebtn:focus-within{outline:3px solid var(--acc);outline-offset:3px}
 body[data-v=training] .art{border:2px solid var(--line)}
 body[data-v=training] .roster a{background:var(--card)}
 .roster .pose{width:40px;height:27px;flex:none}
@@ -262,7 +304,7 @@ footer .wrap{display:grid;gap:8px}
 #toast.on{transform:translate(-50%,0)}
 #toast a{color:#7ed957;font-weight:700;white-space:nowrap}
 @media(max-width:980px){body[data-v=street-fighter] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pups,.tips{grid-template-columns:repeat(2,minmax(0,1fr))}.ghead{grid-template-columns:minmax(0,1fr)}.roster{justify-content:flex-start}}
-@media(max-width:980px){.ladders,.tips.t3{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.rankbox{justify-content:flex-start}.ladders,.tips.t3{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.detail{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.grid,.tiles,body[data-v=street-fighter] .grid{grid-template-columns:minmax(0,1fr)}.buildgrid{grid-template-columns:minmax(0,1fr)}.gt{min-height:0}.roster{display:none}nav{gap:0 14px}}
 @media(max-width:480px){.pups,.tips{grid-template-columns:minmax(0,1fr)}.cb{padding:16px}body[data-v=isaac] .card{transform:none!important}}
@@ -280,6 +322,7 @@ footer .wrap{display:grid;gap:8px}
       <a href="#league" data-nav="league">League</a>
       <a href="#street-fighter" data-nav="street-fighter">Street Fighter</a>
       <a href="#training" data-nav="training">Training</a>
+      <a href="#progress" data-nav="progress">Progress</a>
       <a href="#build" data-nav="build">Today's build</a>
     </nav>
   </div>
@@ -298,7 +341,7 @@ footer .wrap{display:grid;gap:8px}
         <a class="gt gt-l" href="#league"><h2>League of Legends</h2><p>An item shop of champion meals.</p><span id="t-league"></span><b data-count="league"></b></a>
         <a class="gt gt-s" href="#street-fighter"><h2>Street Fighter</h2><p>Fast, high-damage fighter fuel.</p><span id="t-sf"></span><b data-count="street-fighter"></b></a>
       </div>
-      <a class="tmode" href="#training"><span><b>New: Training Mode</b>Bodyweight build paths from your first push-up to Demon tier.</span><span>Start training →</span></a>
+      <a class="tmode" href="#training"><span><b>New: Training Mode &amp; Demon Arc</b>Bodyweight build paths, coaches to unlock and a progress tracker.</span><span>Start training →</span></a>
     </div>
   </section>
 
@@ -443,7 +486,97 @@ footer .wrap{display:grid;gap:8px}
         <div><h3>Muscle is built from food</h3><p>Training is the signal, food is the material. If your weight hasn't moved in two weeks, add about 300 kcal a day: a shake or a couple of <a href="#powerups">power-ups</a>.</p></div>
       </div>
       <p class="fl note">Stop a set if something hurts sharply (a burn in the muscle is fine). Got an injury? Check with a doctor or physio first.</p>
-      <div class="next"><a href="#home">← Home</a><a href="#build">Plan your food: Today's build →</a></div>
+      <div class="next"><a href="#build">← Plan your food: Today's build</a><a href="#progress">Track it: Demon Arc →</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- PROGRESS -->
+<div class="view" data-v="progress" hidden>
+  <section class="band">
+    <div class="wrap">
+      <div class="ghead">
+        <div><h1>Demon Arc</h1><p class="lead">You see yourself every day, so you won't notice yourself changing. The numbers will. Weigh in once or twice a week, test your push-ups every two weeks and measure once a month.</p></div>
+        <div class="rankbox" id="rankbox"></div>
+      </div>
+      <div class="ptiles" id="ptiles"></div>
+      <div class="verdict" id="verdict" role="status"></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>Weight</h2>
+      <div class="buildgrid">
+        <div class="panel">
+          <div class="chart" id="wchart"></div>
+          <p class="fl">Line: weekly average. Faint dots: single weigh-ins. Weigh yourself in the morning, after the toilet and before breakfast, so the days compare.</p>
+        </div>
+        <div class="panel">
+          <form class="lform" id="wform">
+            <label>Weight (kg)<input id="wkg" type="number" inputmode="decimal" step="0.1" min="25" max="300" required></label>
+            <label>Date<input id="wdate" type="date" required></label>
+            <button type="submit" class="btn pri">Log weigh-in</button>
+          </form>
+          <form class="lform" id="gform">
+            <label>Goal weight (kg)<input id="goal" type="number" inputmode="decimal" step="0.5" min="25" max="300"></label>
+            <button type="submit" class="btn">Set goal</button>
+          </form>
+          <h3>Weigh-ins</h3>
+          <ul class="plog" id="wlog"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="two">
+        <div class="panel">
+          <h2>Push-up test</h2>
+          <p class="fl">Every two weeks: as many clean push-ups as you can in one set. Stop when your form breaks.</p>
+          <div class="big pbig"><span id="pubest">–</span> <small>best</small></div>
+          <p id="pudue" class="fl"></p>
+          <form class="lform" id="puform">
+            <label>Push-ups<input id="pun" type="number" inputmode="numeric" step="1" min="0" max="500" required></label>
+            <label>Date<input id="pudate" type="date" required></label>
+            <button type="submit" class="btn pri">Log test</button>
+          </form>
+          <ul class="plog" id="pulog"></ul>
+        </div>
+        <div class="panel">
+          <h2>Measurements</h2>
+          <p class="fl">Once a month, relaxed, same spot each time: arm at the thickest point, chest at nipple height, waist at the belly button.</p>
+          <div class="mtiles" id="mtiles"></div>
+          <form class="lform" id="mform">
+            <label>Arm (cm)<input id="marm" type="number" inputmode="decimal" step="0.5" min="10" max="80"></label>
+            <label>Chest (cm)<input id="mchest" type="number" inputmode="decimal" step="0.5" min="40" max="200"></label>
+            <label>Waist (cm)<input id="mwaist" type="number" inputmode="decimal" step="0.5" min="40" max="200"></label>
+            <label>Date<input id="mdate" type="date" required></label>
+            <button type="submit" class="btn pri">Log</button>
+          </form>
+          <ul class="plog" id="mlog"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>Rank points</h2>
+      <p class="lead">Your rank grows with consistency, not just with the scale. Training levels come from Training Mode.</p>
+      <div class="buildgrid">
+        <div class="panel"><ul class="plog" id="ppts"></ul></div>
+        <div class="panel"><h3>Ranks</h3><div class="ranks" id="ranks"></div></div>
+      </div>
+      <h2 class="mt">Backup</h2>
+      <p class="lead">Everything is saved in this browser only. Export a backup now and then, or to move your progress to your phone.</p>
+      <div class="row mt-s">
+        <button type="button" class="btn" id="pexp">Export backup</button>
+        <label class="btn filebtn">Import backup<input type="file" id="pimp" accept="application/json,.json"></label>
+        <button type="button" class="btn" id="preset">Delete progress</button>
+      </div>
+      <div class="next"><a href="#training">← Training Mode</a><a href="#home">Home →</a></div>
     </div>
   </section>
 </div>
@@ -906,16 +1039,128 @@ tg+=`<text x="500" y="54" text-anchor="middle" font-family="Rubik,sans-serif" fo
 TR.forEach((l,i)=>{const x=30+i*240,st=l.steps[l.steps.length-1];tg+=`<g style="color:#ff4a3d" filter="url(#glw)">${pose(st.p,'',`x="${x}" y="106" width="200" height="134"`)}</g><text x="${x+100}" y="268" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="22" fill="#eef2f5">${l.name.toUpperCase()}</text><text x="${x+100}" y="292" text-anchor="middle" font-family="Rubik,sans-serif" font-size="17" fill="#ff8a80">${st.n}</text>`});
 document.getElementById('art-training').innerHTML=tg+'</svg>';
 
+/* progress: Demon Arc */
+const PKEY='bulkarcade-progress',DAY=864e5,DRE=/^\d{4}-\d{2}-\d{2}$/;
+const pad2=n=>String(n).padStart(2,'0');
+const isoD=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const pD=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fD=s=>pD(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const sgn=(v,u,dp=1)=>{const h=.5/10**dp;return `${v>=h?'+':v<=-h?'−':'±'}${Math.abs(v).toFixed(dp)} ${u}`};
+const num=(v,a,b)=>{if(v===null||v===''||v===undefined)return null;v=+v;return Number.isFinite(v)&&v>=a&&v<=b?v:null};
+function cleanP(o){
+  o=o&&typeof o==='object'?o:{};const arr=x=>Array.isArray(x)?x:[],dd=e=>e&&typeof e.d==='string'&&DRE.test(e.d),byD=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
+  return{
+    w:arr(o.w).filter(e=>dd(e)&&num(e.kg,25,300)!==null).map(e=>({d:e.d,kg:Math.round(e.kg*10)/10})).sort(byD),
+    pu:arr(o.pu).filter(e=>dd(e)&&num(e.n,0,500)!==null).map(e=>({d:e.d,n:Math.round(e.n)})).sort(byD),
+    m:arr(o.m).filter(dd).map(e=>({d:e.d,arm:num(e.arm,10,80),chest:num(e.chest,40,200),waist:num(e.waist,40,200)})).filter(e=>e.arm!==null||e.chest!==null||e.waist!==null).sort(byD),
+    goal:num(o.goal,25,300)};
+}
+let P=cleanP(null);
+try{P=cleanP(JSON.parse(localStorage.getItem(PKEY)||'null'))}catch(e){}
+const psave=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
+const monday=s=>{const d=pD(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return isoD(d)};
+function weeks(){const g={};P.w.forEach(e=>{const k=monday(e.d);(g[k]=g[k]||[]).push(e)});return Object.keys(g).sort().map(k=>{const a=g[k];return{wk:k,avg:a.reduce((s,e)=>s+e.kg,0)/a.length,n:a.length,t:a.reduce((s,e)=>s+pD(e.d).getTime(),0)/a.length}})}
+const rate=(ws,back)=>{if(ws.length<2)return null;const a=ws[Math.max(0,ws.length-1-back)],b=ws[ws.length-1],wk=(b.t-a.t)/(7*DAY);return wk>=1?(b.avg-a.avg)/wk:null};
+const RANKS=[['Iron',0,'#7d838c'],['Bronze',50,'#b0723f'],['Silver',120,'#c3ccd5'],['Gold',200,'#e8bf4a'],['Platinum',300,'#4fc6b5'],['Emerald',420,'#33b86f'],['Diamond',560,'#7b98ff'],['Master',720,'#b56be6'],['Grandmaster',900,'#e8473f'],['Challenger',1100,'#f5d987']];
+const crest=i=>{const c=RANKS[i][2];return `<svg viewBox="0 0 84 96" aria-hidden="true"><path d="M42 4 L78 16 V50 Q78 78 42 92 Q6 78 6 50 V16Z" fill="#0b0e13" stroke="${c}" stroke-width="5"/><path d="M42 20 L64 27 V50 Q64 67 42 77 Q20 67 20 50 V27Z" fill="${c}"/>${i>=6?`<path d="M42 2 L51 13 L42 24 L33 13Z" fill="${c}" stroke="#0b0e13" stroke-width="3"/>`:''}<text x="42" y="58" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="22" fill="#0b0e13">${i+1}</text></svg>`};
+function points(ws){
+  const gain=ws.length>1?Math.max(0,ws[ws.length-1].avg-ws[0].avg):0;
+  const best=P.pu.length?Math.max(...P.pu.map(e=>e.n)):0;
+  const parts=[['Weeks with a weigh-in',ws.length,10],['Kilos gained, per 0.5 kg',Math.floor(gain*2+1e-9),10],['Training levels reached',Object.values(tcur).reduce((a,b)=>a+b,0),15],['Best push-up test, per rep',best,2],['Measurement check-ins',P.m.length,5]];
+  return{parts,total:parts.reduce((s,[,n,p])=>s+n*p,0)};
+}
+function drawChart(ws){
+  const el=document.getElementById('wchart');
+  if(!P.w.length){el.innerHTML='<p class="empty">Log your first weigh-in and your chart starts here.</p>';return}
+  const W=Math.round(Math.max(300,Math.min(640,el.clientWidth||640))),H=W<480?240:290,L=40,Rt=78,T=18,B=32;
+  let t0=Math.min(...P.w.map(e=>pD(e.d).getTime())),t1=Math.max(...P.w.map(e=>pD(e.d).getTime()));
+  if(t1-t0<14*DAY)t1=t0+14*DAY;
+  const all=P.w.map(e=>e.kg).concat(P.goal?[P.goal]:[]);
+  let lo=Math.min(...all),hi=Math.max(...all);const span=Math.max(hi-lo,2);lo-=span*.12;hi+=span*.12;
+  const st=hi-lo<=5?0.5:hi-lo<=12?1:hi-lo<=25?2:5;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+  const x=t=>L+(t-t0)/(t1-t0)*(W-L-Rt),y=kg=>T+(hi-kg)/(hi-lo)*(H-T-B);
+  const n=Math.round((hi-lo)/st),every=n>8?2:1;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight chart: weekly average ${ws[0].avg.toFixed(1)} kg in the week of ${fD(ws[0].wk)}, ${ws[ws.length-1].avg.toFixed(1)} kg in the week of ${fD(ws[ws.length-1].wk)}. Every weigh-in is listed next to the chart.">`;
+  for(let i=0;i<=n;i++){const v=lo+i*st,yy=y(v).toFixed(1);s+=`<line x1="${L}" x2="${W-Rt}" y1="${yy}" y2="${yy}" stroke="#2b333d" stroke-width="1"/>`;if(i%every===0)s+=`<text x="${L-8}" y="${(+yy+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#a9b4bf">${st<1?v.toFixed(1):v.toFixed(0)}</text>`}
+  [t0,(t0+t1)/2,t1].forEach((t,i)=>s+=`<text x="${x(t).toFixed(1)}" y="${H-8}" text-anchor="${['start','middle','end'][i]}" font-size="12" fill="#a9b4bf">${fD(isoD(new Date(t)))}</text>`);
+  if(P.goal){const gy=y(P.goal).toFixed(1);s+=`<line x1="${L}" x2="${W-Rt}" y1="${gy}" y2="${gy}" stroke="#a9b4bf" stroke-width="2" stroke-dasharray="6 6"/><text x="${W-Rt+8}" y="${(+gy+4).toFixed(1)}" font-size="13" fill="#eef2f5">Goal ${P.goal} kg</text>`}
+  P.w.forEach(e=>s+=`<circle cx="${x(pD(e.d).getTime()).toFixed(1)}" cy="${y(e.kg).toFixed(1)}" r="3" fill="#7ed957" opacity=".35"/>`);
+  if(ws.length>1)s+=`<path d="${ws.map((w,i)=>`${i?'L':'M'}${x(w.t).toFixed(1)} ${y(w.avg).toFixed(1)}`).join(' ')}" fill="none" stroke="#7ed957" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  ws.forEach(w=>s+=`<circle cx="${x(w.t).toFixed(1)}" cy="${y(w.avg).toFixed(1)}" r="4" fill="#7ed957" stroke="#161b22" stroke-width="2"/>`);
+  const lw=ws[ws.length-1],ly=y(lw.avg);
+  if(!P.goal||Math.abs(y(P.goal)-ly)>16)s+=`<text x="${(x(lw.t)+10).toFixed(1)}" y="${(ly+4).toFixed(1)}" font-size="13" font-weight="700" fill="#eef2f5">${lw.avg.toFixed(1)}</text>`;
+  s+=`<line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#eef2f5" stroke-opacity=".5" stroke-width="1" visibility="hidden"/><rect x="${L}" y="${T}" width="${W-L-Rt}" height="${H-T-B}" fill="transparent"/></svg><div class="ctip" hidden></div>`;
+  el.innerHTML=s;
+  const svg=el.querySelector('svg'),tip=el.querySelector('.ctip'),xh=el.querySelector('#xh');
+  svg.addEventListener('pointermove',ev=>{
+    const r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)/r.width*W;
+    let best=ws[0];ws.forEach(w=>{if(Math.abs(x(w.t)-sx)<Math.abs(x(best.t)-sx))best=w});
+    const px=x(best.t),py=y(best.avg);
+    xh.setAttribute('x1',px);xh.setAttribute('x2',px);xh.setAttribute('visibility','visible');
+    tip.innerHTML=`Week of ${fD(best.wk)}<br><b>${best.avg.toFixed(1)} kg</b> average · ${best.n} weigh-in${best.n>1?'s':''}`;
+    tip.hidden=false;tip.style.left=Math.min(Math.max(px/W*r.width,90),r.width-90)+'px';tip.style.top=(py/H*r.height)+'px';
+  });
+  svg.addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('visibility','hidden')});
+}
+function renderProgress(){
+  const ws=weeks(),last=ws[ws.length-1],first=ws[0],r4=rate(ws,4),r2=ws.length>=3?rate(ws,2):null;
+  const tile=(l,v,s)=>`<div class="ptile"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
+  let eta='Set a goal weight below';
+  if(P.goal&&last){const d=P.goal-last.avg;if(d<=0)eta='Goal reached. Set a new one!';else if(r4&&r4>0.05){const k=Math.ceil(d/r4);eta=`About ${k} week${k>1?'s':''} at this pace`}else eta=`${d.toFixed(1)} kg to go`}
+  document.getElementById('ptiles').innerHTML=[
+    tile('Weekly average',last?`${last.avg.toFixed(1)} kg`:'–',last?`Week of ${fD(last.wk)}`:'No weigh-ins yet'),
+    tile('Since start',ws.length>1?sgn(last.avg-first.avg,'kg'):'–',first?`Since the week of ${fD(first.wk)}`:'Needs two weeks'),
+    tile('Per week',r4!==null?sgn(r4,'kg',2):'–','Over the last 4 weeks'),
+    tile('Goal',P.goal?`${P.goal} kg`:'–',eta)].join('');
+  let v;
+  if(r2===null)v=['wait','… Not enough data','Weigh in at least once a week for three weeks. Then this check tells you whether you are really eating enough.'];
+  else if(r2<0.1)v=['low','! Not growing',`Your weekly average moved ${sgn(r2,'kg',2)} a week over the last two weeks. You're eating less than it feels like. Add about 300 kcal a day: <a href="#r-chocshake">Gragas's shake</a> or two <a href="#powerups">power-ups</a>.`];
+  else if(r2<=0.6)v=['ok','✓ On track',`Gaining ${sgn(r2,'kg',2)} a week. That's the sweet spot: keep eating and training like this.`];
+  else v=['fast','» Too fast',`Gaining ${sgn(r2,'kg',2)} a week. Above about 0.6 kg a week, more of it ends up as fat. Drop about 200 kcal a day.`];
+  const vd=document.getElementById('verdict');vd.className='verdict '+v[0];vd.innerHTML=`<span class="vi">${v[1]}</span><p>${v[2]}</p>`;
+  drawChart(ws);
+  const del=(k,i,what)=>`<button type="button" class="x" data-del="${k}:${i}" aria-label="Delete ${what}">✕</button>`;
+  const rows=(a,f)=>a.map((e,i)=>f(e,i)).reverse().join('');
+  document.getElementById('wlog').innerHTML=P.w.length?rows(P.w,(e,i)=>`<li><span>${fD(e.d)}</span><span>${e.kg.toFixed(1)} kg</span>${del('w',i,`weigh-in of ${fD(e.d)}`)}</li>`):'<li class="nb"><span class="fl">No weigh-ins yet.</span></li>';
+  const best=P.pu.length?Math.max(...P.pu.map(e=>e.n)):null;
+  document.getElementById('pubest').textContent=best===null?'–':best;
+  const lastPu=P.pu[P.pu.length-1];let due='No test yet. Do your first one today.';
+  if(lastPu){const dd=pD(lastPu.d);dd.setDate(dd.getDate()+14);due=dd<=new Date()?'A new test is due.':`Next test: ${fD(isoD(dd))}`}
+  document.getElementById('pudue').textContent=due;
+  document.getElementById('pulog').innerHTML=rows(P.pu,(e,i)=>`<li><span>${fD(e.d)}</span><span class="${e.n===best?'pr':''}">${e.n} push-ups${e.n===best?' · best':''}</span>${del('pu',i,`push-up test of ${fD(e.d)}`)}</li>`);
+  document.getElementById('mtiles').innerHTML=[['arm','Arm'],['chest','Chest'],['waist','Waist']].map(([k,l])=>{const a=P.m.filter(e=>e[k]!==null);const lv=a.length?a[a.length-1][k]:null;return `<div><span>${l}</span><b>${lv===null?'–':lv+' cm'}</b><small>${a.length>1?sgn(lv-a[0][k],'cm')+' since first':'&nbsp;'}</small></div>`}).join('');
+  document.getElementById('mlog').innerHTML=rows(P.m,(e,i)=>`<li><span>${fD(e.d)}</span><span>${[['arm','arm'],['chest','chest'],['waist','waist']].filter(([k])=>e[k]!==null).map(([k,l])=>`${l} ${e[k]}`).join(' · ')}</span>${del('m',i,`measurements of ${fD(e.d)}`)}</li>`);
+  const{parts,total}=points(ws);
+  let ri=0;RANKS.forEach((r,i)=>{if(total>=r[1])ri=i});
+  const nx=RANKS[ri+1],pct=nx?Math.round((total-RANKS[ri][1])/(nx[1]-RANKS[ri][1])*100):100;
+  document.getElementById('rankbox').innerHTML=`${crest(ri)}<div><span class="tier">Rank</span><b>${RANKS[ri][0]}</b><span class="fl">${total} pts${nx?` · ${nx[1]-total} to ${nx[0]}`:' · top rank'}</span><div class="rbar" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div>`;
+  document.getElementById('ppts').innerHTML=parts.map(([l,n,p])=>`<li><span>${l}</span><span class="fl">${n} × ${p}</span><span>${n*p}</span></li>`).join('')+`<li class="tot"><span>Total</span><span></span><span>${total} pts</span></li>`;
+  document.getElementById('ranks').innerHTML=RANKS.map((r,i)=>`<span class="${i===ri?'on':''}">${crest(i)}${r[0]} · ${r[1]}</span>`).join('');
+}
+let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(document.body.dataset.v==='progress')drawChart(weeks())},150)});
+const today=()=>isoD(new Date());
+['wdate','pudate','mdate'].forEach(id=>{const el=document.getElementById(id);el.value=today();el.max=today()});
+document.getElementById('goal').value=P.goal??'';
+const logged=()=>{psave();renderProgress()};
+document.getElementById('wform').addEventListener('submit',e=>{e.preventDefault();const kg=num(document.getElementById('wkg').value,25,300),d=document.getElementById('wdate').value;if(kg===null||!DRE.test(d))return;P.w.push({d,kg:Math.round(kg*10)/10});P=cleanP(P);document.getElementById('wkg').value='';logged()});
+document.getElementById('gform').addEventListener('submit',e=>{e.preventDefault();P.goal=num(document.getElementById('goal').value,25,300);logged()});
+document.getElementById('puform').addEventListener('submit',e=>{e.preventDefault();const n=num(document.getElementById('pun').value,0,500),d=document.getElementById('pudate').value;if(n===null||!DRE.test(d))return;P.pu.push({d,n});P=cleanP(P);document.getElementById('pun').value='';logged()});
+document.getElementById('mform').addEventListener('submit',e=>{e.preventDefault();const g=id=>document.getElementById(id).value,d=g('mdate');const m={d,arm:num(g('marm'),10,80),chest:num(g('mchest'),40,200),waist:num(g('mwaist'),40,200)};if(!DRE.test(d)||(m.arm===null&&m.chest===null&&m.waist===null))return;P.m.push(m);P=cleanP(P);['marm','mchest','mwaist'].forEach(id=>document.getElementById(id).value='');logged()});
+document.getElementById('pexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'bulk-arcade',v:1,saved:today(),progress:P,training:tcur},null,2)],{type:'application/json'}));a.download=`bulk-arcade-backup-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+document.getElementById('pimp').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||o.app!=='bulk-arcade')throw 0;if(!confirm('Replace the progress on this device with this backup?'))return;P=cleanP(o.progress);if(o.training)TR.forEach(l=>{const v=+o.training[l.id];if(Number.isInteger(v)&&v>=0&&v<l.steps.length){tcur[l.id]=v;tsel[l.id]=v}});document.getElementById('goal').value=P.goal??'';psave();renderTraining();renderProgress();pop('<span>Backup loaded.</span>')}).catch(()=>pop('<span>That file is not a Bulk Arcade backup.</span>'))});
+document.getElementById('preset').addEventListener('click',()=>{if(!confirm('Delete all weigh-ins, push-up tests, measurements and your goal on this device? This cannot be undone. Training levels stay.'))return;P=cleanP(null);document.getElementById('goal').value='';logged()});
+
 /* router */
 const views=[...document.querySelectorAll('.view')];
 const GAMES=['isaac','league','street-fighter'];
 function route(){
   const h=location.hash.slice(1);
-  let v=GAMES.includes(h)||h==='training'?h:'home';
+  let v=GAMES.includes(h)||h==='training'||h==='progress'?h:'home';
   if(h.startsWith('r-')&&ALL[h.slice(2)])v=ALL[h.slice(2)].g;
   if(h.startsWith('t-')&&document.getElementById(h))v='training';
   document.body.dataset.v=v;
   views.forEach(s=>s.hidden=s.dataset.v!==v);
+  if(v==='progress')renderProgress();
   document.querySelectorAll('[data-nav]').forEach(n=>{const on=n.dataset.nav===(h==='build'?'build':v);if(on)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
   const tgt=document.getElementById(h);
   if(tgt&&!tgt.classList.contains('view'))tgt.scrollIntoView();else window.scrollTo(0,0);
@@ -951,6 +1196,8 @@ document.addEventListener('click',e=>{
   if(up){const l=TR.find(x=>x.id===up.dataset.up),i=++tcur[l.id];tsel[l.id]=i;freshCard=l.id+i;renderTraining();document.querySelector(`[data-node="${l.id}:${i}"]`).focus();pop(`<span>Level up! ${l.name}: ${l.steps[i].n}. New card: <b>${UNLOCK[l.id][i-1].name}</b></span><a href="#t-cards">View card</a>`);return}
   const ad=e.target.closest('[data-add]');
   if(ad){const it=ALL[ad.dataset.add];build.push(it.id);render();toast.innerHTML=`<span>Added ${it.name} to today's build</span><a href="#build">View build</a>`;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200);return}
+  const dl=e.target.closest('[data-del]');
+  if(dl){const[k,i]=dl.dataset.del.split(':');P[k].splice(+i,1);psave();renderProgress();return}
   const rm=e.target.closest('[data-rm]');
   if(rm){build.splice(+rm.dataset.rm,1);render();return}
   const j=e.target.closest('[data-jump]');
@@ -960,7 +1207,7 @@ document.getElementById('pups').innerHTML=PU.map(p=>`<div class="pup"><b>${p.nam
 document.getElementById('sample').addEventListener('click',()=>{build=SAMPLE.slice();render()});
 document.getElementById('clear').addEventListener('click',()=>{build=[];render()});
 tIn.addEventListener('input',()=>{const v=+tIn.value;if(v>=500&&v<=8000){target=v;render()}});
-render();renderTraining();route();
+render();renderTraining();renderProgress();route();
 }
 </script>
 </body>

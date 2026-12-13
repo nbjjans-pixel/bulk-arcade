@@ -13,6 +13,8 @@ It's a single static page (`index.html`) with no build step and no dependencies 
 
 - **#training**: Training Mode, four bodyweight build paths (Push, Pull, Legs, Core), each five steps from beginner to Demon tier, with stick-figure poses, form cues, a session plan and a level-up rule. Each path has a coach (Zangief, Lee Sin, Chun-Li, Braum), and every level-up unlocks one of 16 character cards that link to that character's recipe. Character emblems are original game-style badges with initials, not official art. Your levels are saved in your browser (`localStorage` key `bulkarcade-train`).
 
+- **#progress**: Demon Arc, a progress tracker: weigh-ins with a weekly-average chart, a check that says whether you are eating enough (based on the last two weeks), push-up tests every two weeks, monthly measurements, a rank from Iron to Challenger built from consistency points, and JSON export/import for backups. Saved under the `localStorage` key `bulkarcade-progress`.
+
 Recipe and character counts on the page are worked out from the `R` array, so adding a recipe there is all it takes.
 
 Each game page has its own visual style. Every food illustration is an original inline SVG.
