@@ -6,14 +6,14 @@ It's a single static page (`index.html`) with no build step and no dependencies 
 
 ## Pages
 
-- **Home**: pick a game, plan your day with **Today's build** (a calorie and protein tracker with a rough target calculator), upgrade a plain chicken-and-rice plate in **Ornn's Plate Forge**, browse power-ups and bulking tips
-- **#isaac**: Isaac's Basement Kitchen, 11 recipes (Isaac, Magdalene, Cain, Judas, Azazel, The Forgotten, Samson, Keeper, Eden)
-- **#league**: The Champion's Item Shop, 11 recipes (Lee Sin, Sylas, Aphelios, Gragas, Braum, Garen, Jinx, Yasuo, Tahm Kench, Darius, Ornn)
-- **#street-fighter**: World Warrior Kitchen, 12 recipes (Ken, Cammy, Ryu, Chun-Li, Guile, Zangief, E. Honda, Akuma, Dhalsim, M. Bison)
+- **Home**: pick a game, plan your day with **Today's build** (a calorie and protein tracker with a rough target calculator), upgrade a plain chicken-and-rice plate in **Ornn's Plate Forge**, browse 12 power-ups and bulking tips
+- **#isaac**: Isaac's Basement Kitchen, 13 recipes (Isaac, Magdalene, Cain, Judas, Azazel, The Forgotten, Samson, Keeper, Eden)
+- **#league**: The Champion's Item Shop, 13 recipes (Lee Sin, Sylas, Aphelios, Gragas, Braum, Garen, Jinx, Yasuo, Tahm Kench, Darius, Ornn)
+- **#street-fighter**: World Warrior Kitchen, 14 recipes (Ken, Cammy, Ryu, Chun-Li, Guile, Zangief, E. Honda, Akuma, Dhalsim, M. Bison)
 
 - **#training**: Training Mode, four bodyweight build paths (Push, Pull, Legs, Core), each five steps from beginner to Demon tier, with stick-figure poses, form cues, a session plan and a level-up rule. Each path has a coach (Zangief, Lee Sin, Chun-Li, Braum), and every level-up unlocks one of 16 character cards that link to that character's recipe. Character emblems are original game-style badges with initials, not official art. Your levels are saved in your browser (`localStorage` key `bulkarcade-train`).
 
-- **#progress**: Demon Arc, a progress tracker: weigh-ins with a weekly-average chart, a check that says whether you are eating enough (based on the last two weeks), push-up tests every two weeks, monthly measurements, a rank from Iron to Challenger built from consistency points, and JSON export/import for backups. Saved under the `localStorage` key `bulkarcade-progress`.
+- **#progress**: Demon Arc, a progress tracker: weigh-ins with a weekly-average chart, a check that says whether you are eating enough (based on the last two weeks), push-up tests every two weeks, monthly measurements, a rank from Iron to Challenger built from consistency points, 14 achievements that stay unlocked once earned, and JSON export/import for backups. Saved under the `localStorage` key `bulkarcade-progress`.
 
 Recipe and character counts on the page are worked out from the `R` array, so adding a recipe there is all it takes.
 

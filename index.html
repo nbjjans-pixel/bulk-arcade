@@ -226,6 +226,15 @@ body[data-v=training] .alt,body[data-v=progress] .alt{background:#0b0e13}
 .ranks span.on{border-color:var(--acc);color:var(--ink);font-weight:700}
 .ranks svg{width:26px;height:30px}
 .mt{margin-top:40px}.mt-s{margin-top:14px}
+h2 small.fl{font:600 16px Rubik,sans-serif;margin-left:10px;color:var(--mut)}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px}
+.ach>div{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);padding:10px 12px}
+.ach>div.on{border-color:#e8bf4a}
+.ach svg{flex:none;width:38px;height:44px}
+.ach b{display:block;font-weight:800}
+.ach small{color:var(--mut);font-size:13px;line-height:1.35;display:block}
+.ach>div:not(.on) b{color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .filebtn{display:inline-flex;align-items:center;position:relative}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .filebtn:focus-within{outline:3px solid var(--acc);outline-offset:3px}
@@ -623,6 +632,9 @@ footer .wrap{display:grid;gap:8px}
         <div class="panel"><ul class="plog" id="ppts"></ul></div>
         <div class="panel"><h3>Ranks</h3><div class="ranks" id="ranks"></div></div>
       </div>
+      <h2 class="mt">Achievements <small class="fl" id="achn"></small></h2>
+      <p class="lead">They count your whole history, so a bad week never takes one away. They come from your weigh-ins, push-up tests, measurements and Training Mode.</p>
+      <div class="ach" id="ach"></div>
       <h2 class="mt">Backup</h2>
       <p class="lead">Everything is saved in this browser only. Export a backup now and then, or to move your progress to your phone.</p>
       <div class="row mt-s">
@@ -685,6 +697,12 @@ pitta:[[38,-10],[80,10]].map(([x,r])=>`<g transform="rotate(${r} ${x} 60)"><g cl
 shakshuka:[[10,80],[22,90],[88,92],[102,82]].map(([x,y])=>`<path d="M${x} ${y+6} Q${x-6} ${y-6} ${x} ${y-16} Q${x+2} ${y-6} ${x+8} ${y-8} Q${x+10} ${y} ${x} ${y+6}Z" fill="#ff8a00"/>`).join('')+`<g class="o"><rect x="92" y="48" width="28" height="11" rx="5" fill="#2a2a2a"/><circle cx="54" cy="52" r="42" fill="#2f2f2f"/><circle cx="54" cy="52" r="35" fill="#c0392b"/>${[[38,40],[68,42],[50,68]].map(([x,y])=>`<path d="M${x-10} ${y} Q${x-10} ${y-10} ${x} ${y-10} Q${x+11} ${y-9} ${x+10} ${y+1} Q${x+8} ${y+10} ${x-1} ${y+9} Q${x-11} ${y+8} ${x-10} ${y}Z" fill="#fffdf7"/>`).join('')}</g>`+dots([[38,40],[68,42],[50,68]],'#f7b500',5.5)+dots([[28,56],[62,28],[78,60],[44,26],[82,34],[34,74]],'#e0553f',3)+`<g class="o">${[[56,52],[26,48],[72,56]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="7" rx="1" fill="#fbf6ee"/>`).join('')}</g>`+dots([[46,54],[58,36],[34,64],[68,66],[26,40]],'#4a9e3a',2.2),
 beefbowl:`<path d="M6 18 L28 34 M114 16 L92 32 M2 40 L16 44 M118 38 L104 43" stroke="#c1121f" stroke-width="4" stroke-linecap="round"/>`+DOME('#f7f3ea')+`<g class="o">${[[30,47,-25],[44,39,-10],[76,39,12],[90,47,28],[60,46,0]].map(([x,y,r])=>`<rect x="${x-10}" y="${y-4}" width="20" height="8" rx="4" fill="#7a3b1e" transform="rotate(${r} ${x} ${y})"/>`).join('')}<circle cx="60" cy="33" r="8" fill="#f7a000"/></g><circle cx="57" cy="30" r="2.2" fill="#fff" opacity=".7"/>`+[[36,52],[82,52]].map(([x,y])=>`<path d="M${x-6} ${y} q6 -6 12 0" fill="none" stroke="#fffdf7" stroke-width="3" stroke-linecap="round"/>`).join('')+dots([[50,42],[70,44],[40,50],[84,41]],'#d81e1e',1.8)+[[52,50],[72,51],[24,51]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#4a9e3a" stroke-width="2.5"/>`).join('')+BOWL('#7a1414'),
 curry:`<g class="o"><path d="M68 50 Q60 14 86 6 Q110 2 110 30 Q108 50 92 52Z" fill="#f0c27a"/></g>`+dots([[82,18],[96,14],[90,30],[100,38],[78,36]],'#b5651d',2.6)+`<path d="M30 38 Q22 26 32 16 Q32 26 38 26 Q42 18 38 8 Q52 20 46 36Z" fill="#ff8a00"/><path d="M34 37 Q30 30 35 24 Q37 30 40 30 Q44 32 40 37Z" fill="#ffd23f"/><g class="o"><ellipse cx="60" cy="52" rx="48" ry="13" fill="#e8962a"/></g>`+dots([[30,50],[44,46],[58,50],[72,46],[86,50],[50,56],[78,56],[64,44]],'#f3d9a0',4)+[[38,54],[68,54],[92,46]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="#2f7a2a"/>`).join('')+BOWL('#b5651d'),
+fryup:[[18,26,1],[102,26,-1]].map(([x,y,d])=>`<path d="M${x} ${y} l${6*d} -10 l${2*d} 7 l${7*d} -12" fill="none" stroke="#b8261d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')+`<g class="o"><ellipse cx="60" cy="66" rx="56" ry="28" fill="#f4f1ea"/><path d="M14 64 Q8 46 22 42 Q30 34 40 42 Q52 46 48 62 L44 78 H20Z" fill="#e3a65a"/><path d="M20 62 Q16 50 26 48 Q32 42 38 48 Q46 50 42 62 L40 72 H24Z" fill="#f4d29a"/><rect x="56" y="40" width="44" height="12" rx="6" fill="#a0522d" transform="rotate(-8 78 46)"/><rect x="58" y="54" width="44" height="12" rx="6" fill="#a0522d" transform="rotate(5 80 60)"/><path d="M36 84 Q32 72 46 72 Q60 70 64 80 Q62 90 48 90 Q36 90 36 84Z" fill="#d4541f"/><path d="M66 74 Q72 66 84 68 Q102 68 104 78 Q100 90 84 88 Q68 88 66 74Z" fill="#fffdf7"/><circle cx="84" cy="78" r="7" fill="#f7b500"/><rect x="26" y="50" width="11" height="8" rx="2" fill="#ffe27a"/></g>`+[[42,80],[50,84],[56,79],[46,86],[54,86]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="#f07a3a"/>`).join('')+`<path d="M64 44 h24 M66 59 h24" stroke="#d07a4a" stroke-width="3" stroke-linecap="round"/>`,
+wings:`<path d="M60 22 Q50 6 30 10 Q38 14 36 21 Q44 17 48 25 Q54 19 60 23 Q66 19 72 25 Q76 17 84 21 Q82 14 90 10 Q70 6 60 22Z" fill="#2a1a12"/><g class="o"><ellipse cx="60" cy="68" rx="56" ry="26" fill="#f4f1ea"/>${[[30,60,-20],[50,56,10],[38,76,15],[62,74,-10],[72,58,25]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><path d="M${x-14} ${y} Q${x-14} ${y-10} ${x-2} ${y-9} Q${x+12} ${y-9} ${x+14} ${y} Q${x+12} ${y+9} ${x} ${y+8} Q${x-14} ${y+9} ${x-14} ${y}Z" fill="#d4541f"/></g>`).join('')}<ellipse cx="96" cy="70" rx="15" ry="10" fill="#3a3a3a"/><ellipse cx="96" cy="67" rx="11" ry="6" fill="#fffdf7"/></g>`+dots([[26,58],[34,62],[48,54],[54,58],[36,74],[44,78],[60,72],[66,76],[70,56],[76,60]],'#8a1f1f',2)+dots([[28,55],[52,53],[40,73],[64,71],[74,55]],'#ff9b5a',1.8),
+noodles:`<path d="M84 4 L64 48 M98 8 L72 48" stroke="#a8693a" stroke-width="5" stroke-linecap="round"/>`+DOME('#d9a54e')+`<path d="M26 50 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0 t10 0 M36 42 q6 -8 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#f3d48a" stroke-width="3"/><g class="o"><rect x="38" y="32" width="18" height="9" rx="4" fill="#f2dcc4" transform="rotate(-12 47 36)"/><rect x="62" y="34" width="18" height="9" rx="4" fill="#f2dcc4" transform="rotate(10 71 38)"/></g>`+dots([[32,48],[58,44],[84,48],[48,48],[72,48]],'#a0602a',2.4)+[[42,50],[66,46],[88,44]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#4a9e3a" stroke-width="2.5"/>`).join('')+BOWL('#e0782a'),
+chilli:`<g stroke="#bfe0ff" stroke-width="3" stroke-linecap="round"><path d="M100 4 V28 M89.6 10 L110.4 22 M89.6 22 L110.4 10"/></g>`+DOME('#9c3a1e')+[[34,46],[48,42],[66,38],[80,43],[90,50],[42,51],[72,48]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="3" fill="#5a1a12"/>`).join('')+`<path d="M38 42 l8 -3 M56 48 l9 2 M76 38 l7 4 M84 49 l6 -3" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/><g class="o"><path d="M50 36 Q58 24 68 32 Q72 40 61 41 Q50 41 50 36Z" fill="#fffdf7"/></g>`+dots([[46,47],[78,46],[30,50]],'#6fbf3c',2.4)+BOWL('#6aa8e0'),
+sub:`<g class="o"><path d="M12 54 Q14 30 34 28 H86 Q106 30 108 54Z" fill="#d99a4e"/>${[[28,50],[50,46],[72,46],[94,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#7a3b1e"/>`).join('')}<path d="M6 56 H114 V66 Q114 84 96 84 H24 Q6 84 6 66Z" fill="#e3a65a"/></g><path d="M14 57 q8 6 16 0 t16 0 t16 0 t16 0 t16 0 t14 0" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 42 Q28 36 38 42 Q50 34 62 40 Q74 34 86 40 Q96 36 104 44" fill="none" stroke="#f6dd8a" stroke-width="5" stroke-linecap="round"/>`+dots([[24,44],[46,40],[70,40],[92,44]],'#4a9e3a',1.8)+`<path d="M18 70 H92" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>`,
+teriyaki:`<path d="M4 30 Q12 12 32 10 M10 42 Q16 28 30 24" fill="none" stroke="#1a9a9a" stroke-width="4" stroke-linecap="round"/>`+DOME('#f7f3ea')+`<g class="o">${[[36,45,-18],[54,39,-6],[72,39,8],[88,47,20]].map(([x,y,r])=>`<rect x="${x-10}" y="${y-6}" width="20" height="12" rx="5" fill="#a0521d" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>`+[[36,43,-18],[54,37,-6],[72,37,8],[88,45,20]].map(([x,y,r])=>`<path d="M${x-6} ${y} h9" stroke="#e8a060" stroke-width="2.5" stroke-linecap="round" transform="rotate(${r} ${x} ${y})"/>`).join('')+dots([[40,51],[60,47],[80,51],[50,44],[70,45]],'#fff8e8',1.6)+[[46,52],[64,52],[26,51]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#4a9e3a" stroke-width="2.5"/>`).join('')+BOWL('#1a9a9a'),
 bagels:`<circle cx="60" cy="50" r="48" fill="#8e3fc0" opacity=".25"/><g class="o"><ellipse cx="60" cy="68" rx="56" ry="26" fill="#f4f1ea"/></g>`+[[36,54],[82,52],[40,78],[84,78]].map(([x,y])=>`<g class="o"><ellipse cx="${x}" cy="${y}" rx="22" ry="13" fill="#d99a4e"/></g><ellipse cx="${x}" cy="${y-1}" rx="17" ry="9" fill="#c0392b"/>${dots([[x-9,y-3],[x+8,y-4],[x+3,y+4],[x-7,y+4]],'#fff3c4',4.5)}${dots([[x-12,y+1],[x+12,y],[x+1,y-7]],'#8a1f1f',3.5)}<g class="o"><ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#f4f1ea"/></g>`).join('')
 });
 FOOD.chocshake=FOOD.shake.replace('#d9a066','#6b3d22');
@@ -861,7 +879,37 @@ const R=[
  hook:"Bison's Psycho Power is pure evil. These bagels are only a little evil: four pizza halves in ten minutes.",
  ing:['2 bagels','4 tbsp pizza sauce or passata','80 g grated mozzarella','30 g pepperoni slices','1 tsp dried oregano'],
  steps:['Halve the bagels and toast them lightly.','Spread on the sauce, then add the cheese, pepperoni and oregano.','Grill or air-fry at 200°C for 4 to 5 minutes until bubbling (or microwave for 1 minute for a softer version).','Let them cool for a minute before you bite in.'],
- tip:'Make a whole tray and reheat them in the air fryer for 3 minutes.'}
+ tip:'Make a whole tray and reheat them in the air fryer for 3 minutes.'},
+{id:'fryup',g:'isaac',who:'Samson',name:"Samson's Berserk Breakfast Fry-Up",kcal:1070,pro:58,time:'20 min',eff:2,
+ hook:'Samson gets angrier with every hit and hungrier with every room. This plate keeps the rage going until lunch.',
+ ing:['2 pork sausages','2 rashers of bacon','2 eggs','½ tin baked beans','2 slices bread','10 g butter','1 tsp oil'],
+ steps:['Fry the sausages in the oil on medium heat for 12 to 15 minutes, turning them often. Add the bacon for the last 5 minutes.','Heat the beans in a small pan or the microwave.','Toast the bread and butter it.','Fry the eggs in the sausage pan for 2 to 3 minutes, then plate everything up.'],
+ tip:'Put the sausages in the air fryer at 190°C for 12 minutes and the pan is free for the rest.'},
+{id:'wings',g:'isaac',who:'Azazel',name:"Azazel's Brimstone Peri-Peri Wings",kcal:910,pro:63,time:'25 min',note:'mostly air fryer',eff:1,
+ hook:'Azazel already has the wings. These come with a short-range blast of heat and a cooling dip.',
+ ing:['8 chicken wings (about 500 g)','2 tbsp peri-peri sauce, plus extra to serve','1 tsp oil','Pinch of salt','2 tbsp mayonnaise','¼ tsp garlic powder'],
+ steps:['Toss the wings with the oil and salt.','Air-fry at 200°C for 20 to 22 minutes, shaking the basket halfway, until crisp and cooked through.','Toss the hot wings in the peri-peri sauce.','Stir the garlic powder into the mayonnaise and dip away.'],
+ tip:'No air fryer? Roast them on a tray at 220°C for 35 to 40 minutes.'},
+{id:'noodles',g:'league',who:'Lee Sin',name:"Lee Sin's Sonic Wave Peanut Noodles",kcal:910,pro:61,time:'10 min',eff:1,
+ hook:"Lee Sin can't see the bowl, but he can smell peanut sauce from across the map. Send out the sauce, then dive in.",
+ ing:['125 g dried egg noodles','120 g ready-cooked chicken pieces','2 tbsp peanut butter','2 tbsp soy sauce','1 tbsp honey','1 tsp sriracha','1 spring onion, sliced'],
+ steps:['Cook the noodles in boiling water for 4 minutes, then drain them, keeping a splash of the water.','In the empty pan, stir the peanut butter, soy sauce, honey, sriracha and 3 tbsp of the noodle water into a smooth sauce.','Add the noodles and chicken and toss on low heat for 1 to 2 minutes until hot.','Top with the spring onion.'],
+ tip:'Peanut butter melts into a sauce in seconds. No blender, no fuss.'},
+{id:'chilli',g:'league',who:'Braum',name:"Braum's Winter's Bite Chilli",kcal:1080,pro:66,time:'20 min',eff:2,
+ hook:'When the Freljord freezes over, Braum makes chilli. One bowl and you could stand in a blizzard with a smile.',
+ ing:['200 g beef mince','½ tin kidney beans, drained','½ tin chopped tomatoes','1 tbsp chilli con carne seasoning','1 pouch microwave rice (250 g)','30 g grated cheddar','2 tbsp sour cream'],
+ steps:['Brown the mince in a dry pan on high heat for 5 minutes, breaking it up.','Stir in the seasoning, tomatoes and beans. Simmer for 10 minutes, stirring now and then.','Heat the rice in the microwave as the pack says.','Serve the chilli on the rice with the cheese and sour cream on top.'],
+ tip:'Make a double batch. Chilli tastes even better reheated the next day.'},
+{id:'sub',g:'street-fighter',who:'Zangief',name:"Zangief's Spinning Piledriver Meatball Sub",kcal:970,pro:53,time:'15 min',eff:2,
+ hook:'Zangief piles meatballs into a sub the way he piles opponents into the mat. Grab it with both hands.',
+ ing:['1 large sub roll (or a 20 cm piece of baguette)','6 beef meatballs from a pack','150 g tomato pasta sauce from a jar','50 g grated mozzarella','Pinch of dried oregano'],
+ steps:['Brown the meatballs in a pan for 3 minutes, then pour in the sauce and simmer for 8 minutes with a lid on.','Split the roll lengthways without cutting all the way through, and toast it.','Spoon in the meatballs and sauce, then cover with the mozzarella and oregano.','Grill or air-fry for 2 to 3 minutes until the cheese melts.'],
+ tip:'Toasting the roll first stops the sauce from making it soggy.'},
+{id:'teriyaki',g:'street-fighter',who:'Chun-Li',name:"Chun-Li's Spinning Bird Kick Teriyaki Chicken",kcal:1030,pro:61,time:'15 min',eff:2,
+ hook:'Chun-Li spins the chicken around the pan as fast as she spins through the air. Sticky, sweet and done before the round timer runs out.',
+ ing:['250 g boneless chicken thighs, in strips','1 tbsp oil','3 tbsp teriyaki sauce','1 pouch microwave rice (250 g)','1 tsp sesame seeds','1 spring onion, sliced'],
+ steps:['Fry the chicken in the oil on high heat for 6 to 8 minutes until golden and cooked through.','Pour in the teriyaki sauce and stir for 1 minute until sticky.','Heat the rice in the microwave as the pack says.','Serve the chicken on the rice with the sesame seeds and spring onion.'],
+ tip:'Thighs stay juicy even if you cook them a bit too long. Breast does not.'}
 ];
 const PU=[
 {id:'p-oil',name:'Olive oil drizzle',what:'1 tbsp over rice, pasta or veg',kcal:120,pro:0},
@@ -871,7 +919,11 @@ const PU=[
 {id:'p-milk',name:'Glass of whole milk',what:'250 ml with a meal instead of water',kcal:160,pro:8},
 {id:'p-avo',name:'Half an avocado',what:'On toast, in bowls or wraps',kcal:120,pro:1},
 {id:'p-yog',name:'Full-fat Greek yogurt',what:'150 g with honey as a snack',kcal:145,pro:9},
-{id:'p-gran',name:'Granola',what:'50 g on yogurt or straight from the bag',kcal:220,pro:5}
+{id:'p-gran',name:'Granola',what:'50 g on yogurt or straight from the bag',kcal:220,pro:5},
+{id:'p-choc',name:'Chocolate milk',what:'A 500 ml bottle from the shop',kcal:330,pro:17},
+{id:'p-eggs',name:'Two boiled eggs',what:'Boil a batch on Sunday for the week',kcal:150,pro:13},
+{id:'p-dark',name:'Dark chocolate',what:'40 g after dinner',kcal:220,pro:3},
+{id:'p-toast',name:'Buttered toast',what:'2 slices whenever you get peckish',kcal:300,pro:8}
 ];
 const ALL={};R.forEach(r=>ALL[r.id]=r);PU.forEach(p=>ALL[p.id]=p);
 const SAMPLE=['oats','toastie','chicken','p-nuts'];
@@ -1154,6 +1206,37 @@ function drawChart(ws){
   });
   svg.addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('visibility','hidden')});
 }
+/* achievements: worked out from the whole history, so they never lock again */
+const ACH=[
+['start','Press Start','Log your first weigh-in',s=>s.weeks>=1],
+['four','Four in a Row','Weigh in four weeks in a row',s=>s.streak>=4],
+['season','Season Pass','Weigh in twelve weeks in a row',s=>s.streak>=12],
+['kilo','First Kilo','Get your weekly average 1 kg above where you started',s=>s.gain>=1],
+['bulk','Bulk Mode','Gain 3 kg',s=>s.gain>=3],
+['final','Final Form','Gain 5 kg',s=>s.gain>=5],
+['sweet','Sweet Spot','Get an "On track" eating check',s=>s.sweet],
+['pu20','Twenty Club','20 push-ups in one test',s=>s.best>=20],
+['pu30','Thirty Club','30 push-ups in one test',s=>s.best>=30],
+['pu50','Fifty Club','50 push-ups in one test',s=>s.best>=50],
+['tape','Tape Measure','Log your first measurements',s=>s.meas>=1],
+['arm','Arm Day','Grow your arm by 1 cm',s=>s.arm>=1],
+['paths','Every Path','Reach level 2 on all four training paths',s=>s.paths],
+['demon','Demon Form','Reach demon tier on any training path',s=>s.demon]];
+function achStats(ws){
+  let streak=0,run=0,sweet=false;
+  ws.forEach((w,i)=>{run=i&&Math.round((pD(w.wk)-pD(ws[i-1].wk))/DAY)===7?run+1:1;streak=Math.max(streak,run);if(i>=2){const r=rate(ws.slice(0,i+1),2);if(r!==null&&r>=0.1&&r<=0.6)sweet=true}});
+  const arms=P.m.filter(e=>e.arm!==null).map(e=>e.arm);
+  return{weeks:ws.length,streak,sweet,gain:ws.length?Math.max(...ws.map(w=>w.avg))-ws[0].avg:0,best:P.pu.length?Math.max(...P.pu.map(e=>e.n)):0,meas:P.m.length,arm:arms.length?Math.max(...arms)-arms[0]:0,paths:TR.every(l=>tcur[l.id]>=1),demon:TR.some(l=>tcur[l.id]===l.steps.length-1)};
+}
+const medal=on=>`<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M14 2 H22 L26 18 H18Z M34 2 H26 L22 18 H30Z" fill="${on?'#ff4a3d':'#2b333d'}"/><circle cx="24" cy="34" r="18" fill="${on?'#e8bf4a':'#161b22'}" stroke="${on?'#0b0e13':'#2b333d'}" stroke-width="3"${on?'':' stroke-dasharray="4 4"'}/>${on?'<path d="M24 23 L27.5 30.5 L35.5 31.2 L29.4 36.4 L31.3 44.2 L24 40 L16.7 44.2 L18.6 36.4 L12.5 31.2 L20.5 30.5Z" fill="#0b0e13"/>':'<text x="24" y="41" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="19" fill="#a9b4bf">?</text>'}</svg>`;
+let achPrev=null;
+function renderAch(ws){
+  const s=achStats(ws),got=new Set(ACH.filter(a=>a[3](s)).map(a=>a[0]));
+  document.getElementById('achn').textContent=`${got.size} of ${ACH.length}`;
+  document.getElementById('ach').innerHTML=ACH.map(([id,n,d])=>`<div class="${got.has(id)?'on':''}">${medal(got.has(id))}<span><b>${n}</b><small>${d}</small></span>${got.has(id)?'<span class="sr">Unlocked</span>':'<span class="sr">Locked</span>'}</div>`).join('');
+  if(achPrev){const fresh=ACH.filter(a=>got.has(a[0])&&!achPrev.has(a[0]));if(fresh.length)pop(`<span>Achievement unlocked: <b>${fresh.map(a=>a[1]).join(', ')}</b></span><a href="#progress">View</a>`)}
+  achPrev=got;
+}
 function renderProgress(){
   const ws=weeks(),last=ws[ws.length-1],first=ws[0],r4=rate(ws,4),r2=ws.length>=3?rate(ws,2):null;
   const tile=(l,v,s)=>`<div class="ptile"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
@@ -1188,6 +1271,7 @@ function renderProgress(){
   document.getElementById('rankbox').innerHTML=`${crest(ri)}<div><span class="tier">Rank</span><b>${RANKS[ri][0]}</b><span class="fl">${total} pts${nx?` · ${nx[1]-total} to ${nx[0]}`:' · top rank'}</span><div class="rbar" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div>`;
   document.getElementById('ppts').innerHTML=parts.map(([l,n,p])=>`<li><span>${l}</span><span class="fl">${n} × ${p}</span><span>${n*p}</span></li>`).join('')+`<li class="tot"><span>Total</span><span></span><span>${total} pts</span></li>`;
   document.getElementById('ranks').innerHTML=RANKS.map((r,i)=>`<span class="${i===ri?'on':''}">${crest(i)}${r[0]} · ${r[1]}</span>`).join('');
+  renderAch(ws);
 }
 let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(document.body.dataset.v==='progress')drawChart(weeks())},150)});
 const today=()=>isoD(new Date());
